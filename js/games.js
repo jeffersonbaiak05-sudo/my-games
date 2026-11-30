@@ -1,386 +1,428 @@
 
 "use strict";
 
-// ========================================
-// SELENITE - GAME LOADER
-// Versão corrigida e otimizada
-// ========================================
+// ==========================================
+// SELENITE - GAME LOADER OPTIMIZED
+// ==========================================
 
 var gamelist = [];
 var starredgames = [];
-var viewrecommended = 0;
+var viewrecommended = false;
 
-// ========================================
-// COOKIES
-// ========================================
+// ==========================================
+// COOKIE SYSTEM
+// ==========================================
 
 function getStarredGames() {
     try {
-        let saved = typeof Cookies !== "undefined"
-            ? Cookies.get("starred")
-            : getCookie("starred");
+        let saved = Cookies.get("starred");
 
         if (!saved) return [];
 
-        const parsed = JSON.parse(saved);
+        let parsed = JSON.parse(saved);
 
-        return Array.isArray(parsed) ? [...new Set(parsed)] : [];
-
+        return Array.isArray(parsed) ? parsed : [];
     } catch (error) {
-        console.error("[Selenite] Erro nos favoritos:", error);
+        console.error("Error loading pinned games:", error);
         return [];
     }
 }
 
 function saveStarredGames() {
-    const value = JSON.stringify(starredgames);
-
-    if (typeof Cookies !== "undefined") {
-        Cookies.set("starred", value, { expires: 365, path: "/" });
-    } else {
-        document.cookie =
-            "starred=" + encodeURIComponent(value) +
-            "; max-age=31536000; path=/; SameSite=Lax";
-    }
+    Cookies.set("starred", JSON.stringify(starredgames), {
+        expires: 365,
+        path: "/"
+    });
 }
 
-// ========================================
-// CARREGAMENTO DO CATÁLOGO
-// ========================================
+// ==========================================
+// LOAD GAMES
+// ==========================================
 
-$(function () {
+function initializeGames() {
 
-    $("#message").text("Loading games...");
+    const gamesContainer = $("#games");
 
-    $.getJSON("/games.json")
+    if (!gamesContainer.length) return;
 
-        .done(function (data) {
+    gamesContainer.find("#message").text("games loading..");
+
+    $.ajax({
+        url: "/games.json",
+        method: "GET",
+        dataType: "json",
+        cache: true,
+
+        success: function (data) {
 
             if (!Array.isArray(data)) {
-                throw new Error("games.json não contém uma lista válida.");
+                showGameError("Invalid games database.");
+                return;
             }
 
-            const validGames = data.filter(function (game) {
-                return (
-                    game &&
-                    typeof game.name === "string" &&
-                    typeof game.directory === "string" &&
-                    typeof game.image === "string"
-                );
-            });
+            loadGames(data);
 
-            if (!validGames.length) {
-                throw new Error("Nenhum jogo válido encontrado.");
-            }
+        },
 
-            loadGames(validGames);
+        error: function (xhr, status, error) {
 
-            console.log(
-                "[Selenite] " + validGames.length + " jogos carregados."
+            console.error("Selenite game loader:", error);
+
+            showGameError(
+                "Unable to load games. Please refresh the page."
             );
 
-        })
-
-        .fail(function (xhr, status, error) {
-
-            console.error(
-                "[Selenite] Falha ao carregar games.json:",
-                status,
-                error
-            );
-
-            $("#message").text(
-                "Não foi possível carregar os jogos. Verifique games.json."
-            );
-
-        });
-
-});
-
-// ========================================
-// RENDERIZAÇÃO DOS JOGOS
-// ========================================
-
-function loadGames(data) {
-
-    starredgames = getStarredGames();
-
-    gamelist = data.slice().sort(dynamicSort("name"));
-
-    const $games = $("#games");
-    const $pinned = $("#pinned");
-
-    if (!$games.length) {
-        console.error("[Selenite] Elemento #games não encontrado.");
-        return;
-    }
-
-    $("#gamesearch").prop({
-        placeholder:
-            "Click here to search through our " +
-            gamelist.length +
-            " games!"
-    });
-
-    $games.find(".game").remove();
-    $pinned.empty();
-
-    gamelist.forEach(function (game) {
-
-        const isStarred = starredgames.includes(game.directory);
-
-        const $element = $("<div>")
-            .addClass("game")
-            .attr({
-                id: game.directory,
-                recommended: game.recommended || ""
-            })
-            .data("recommended", game.recommended);
-
-        $("<img>")
-            .attr({
-                src: "/" + game.directory + "/" + game.image,
-                alt: game.name + " logo",
-                loading: "lazy",
-                decoding: "async"
-            })
-            .appendTo($element);
-
-        $("<h1>")
-            .text(game.name)
-            .appendTo($element);
-
-        $("<img>")
-            .attr({
-                src: isStarred
-                    ? "/img/star-fill.svg"
-                    : "/img/star.svg",
-                alt: "star",
-                class: isStarred ? "star is-starred" : "star"
-            })
-            .appendTo($element);
-
-        $games.append($element);
-
-        if (isStarred) {
-            $pinned.append($element.clone());
         }
-
     });
+}
+
+// ==========================================
+// ERROR HANDLING
+// ==========================================
+
+function showGameError(message) {
 
     $("#games #message").remove();
 
-    $("#pinnedmessage").toggle(
-        $pinned.children(".game").length === 0
-    );
-
-    // Restaurar pesquisa
-    filterGames($("#gamesearch").val() || "");
-
-    // Evitar eventos duplicados
-    $(document).off("click.seleniteGames", "#games .game, #pinned .game");
-
-    $(document).on(
-        "click.seleniteGames",
-        "#games .game, #pinned .game",
-        function (event) {
-
-            const directory = $(this).attr("id");
-
-            if ($(event.target).hasClass("star")) {
-
-                toggleStarred(directory);
-
-            } else {
-
-                redirectGame(directory);
-
-            }
-
-        }
+    $("#games").append(
+        $("<p>")
+            .attr("id", "message")
+            .text(message)
     );
 
 }
 
-// ========================================
-// FAVORITOS / PINNED GAMES
-// ========================================
+// ==========================================
+// GAME ELEMENT
+// ==========================================
 
-function toggleStarred(directory) {
+function createGameElement(game, pinned = false) {
 
-    const index = starredgames.indexOf(directory);
+    const isStarred = starredgames.includes(game.directory);
 
-    if (index === -1) {
-        starredgames.push(directory);
-    } else {
-        starredgames.splice(index, 1);
-    }
+    const element = $("<div>")
+        .addClass("game")
+        .attr({
+            id: game.directory,
+            recommended: game.recommended || ""
+        })
+        .data("recommended", game.recommended);
 
-    saveStarredGames();
+    $("<img>")
+        .addClass("gameicon")
+        .attr({
+            src: "/" + game.directory + "/" + game.image,
+            alt: game.name + " logo",
+            loading: "lazy",
+            decoding: "async"
+        })
+        .appendTo(element);
 
-    // Atualizar ícones
-    const isStarred = starredgames.includes(directory);
+    $("<h1>")
+        .text(game.name)
+        .appendTo(element);
 
-    $("#" + CSS.escape(directory) + " img.star").each(function () {
+    $("<img>")
+        .addClass("star")
+        .attr({
+            src: isStarred
+                ? "/img/star-fill.svg"
+                : "/img/star.svg",
+            alt: isStarred ? "Unpin game" : "Pin game",
+            title: isStarred ? "Unpin game" : "Pin game"
+        })
+        .toggleClass("starred", isStarred)
+        .appendTo(element);
 
-        $(this)
-            .attr(
-                "src",
-                isStarred
-                    ? "/img/star-fill.svg"
-                    : "/img/star.svg"
-            )
-            .toggleClass("is-starred", isStarred);
-
-    });
-
-    // Reconstruir lista de fixados
-    renderPinnedGames();
-
+    return element;
 }
+
+// ==========================================
+// RENDER PINNED GAMES
+// ==========================================
 
 function renderPinnedGames() {
 
-    const $pinned = $("#pinned");
+    const pinned = $("#pinned");
 
-    $pinned.empty();
+    pinned.empty();
 
     starredgames.forEach(function (directory) {
 
-        const $game = $("#" + CSS.escape(directory)).first();
+        const game = gamelist.find(function (item) {
+            return item.directory === directory;
+        });
 
-        if ($game.length) {
-            $pinned.append($game.clone());
+        if (game) {
+            pinned.append(createGameElement(game, true));
         }
 
     });
 
-    $("#pinnedmessage").toggle(
-        $pinned.children(".game").length === 0
-    );
+    $("#pinnedmessage").toggle(starredgames.length === 0);
 
 }
 
-// ========================================
-// PESQUISA
-// ========================================
+// ==========================================
+// LOAD GAME LIST
+// ==========================================
 
-function filterGames(query) {
+function loadGames(data) {
 
-    const txt = String(query || "").trim().toUpperCase();
+    const gamesContainer = $("#games");
 
-    $("#games .suggest").toggle(!txt);
+    if (!gamesContainer.length) return;
+
+    // Load favorites
+    starredgames = getStarredGames();
+
+    // Sort games alphabetically
+    data.sort(dynamicSort("name"));
+
+    gamelist = data;
+
+    // Update search placeholder
+    $("#gamesearch").prop(
+        "placeholder",
+        "Click here to search through our " + data.length + " games!"
+    );
+
+    // Remove previous game elements
+    gamesContainer.find(".game").remove();
+
+    // Create game elements
+    const fragment = $(document.createDocumentFragment());
+
+    data.forEach(function (game) {
+
+        if (!game.name || !game.directory || !game.image) {
+            console.warn("Invalid game entry:", game);
+            return;
+        }
+
+        fragment.append(createGameElement(game));
+
+    });
+
+    gamesContainer.append(fragment);
+
+    // Remove loading message
+    gamesContainer.find("#message").remove();
+
+    // Render pinned games
+    renderPinnedGames();
+
+    // Apply initial filters
+    filterGames();
+
+}
+
+// ==========================================
+// SEARCH AND FILTER
+// ==========================================
+
+function filterGames() {
+
+    const search = ($("#gamesearch").val() || "")
+        .toString()
+        .toLowerCase()
+        .trim();
 
     $("#games .game").each(function () {
 
-        const name = $(this).text().toUpperCase();
-        const directory = String($(this).attr("id") || "").toUpperCase();
+        const element = $(this);
 
-        $(this).toggle(
-            name.includes(txt) || directory.includes(txt)
-        );
+        const name = element.find("h1").text().toLowerCase();
+
+        const directory = element.attr("id").toLowerCase();
+
+        const matchesSearch =
+            name.includes(search) ||
+            directory.includes(search);
+
+        const matchesRecommended =
+            !viewrecommended ||
+            element.attr("recommended") === "1";
+
+        element.toggle(matchesSearch && matchesRecommended);
+
+    });
+
+    // Keep suggestion button behavior
+    $("#games .suggest").toggle(search === "");
+
+}
+
+// ==========================================
+// SEARCH EVENT
+// ==========================================
+
+$(document).on("input", "#gamesearch", function () {
+
+    filterGames();
+
+});
+
+// ==========================================
+// PINNED GAMES
+// ==========================================
+
+$(document).on("click", ".game", function (event) {
+
+    const directory = $(this).attr("id");
+
+    if (!directory) return;
+
+    // Star clicked
+    if ($(event.target).hasClass("star")) {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const index = starredgames.indexOf(directory);
+
+        if (index === -1) {
+
+            starredgames.push(directory);
+
+        } else {
+
+            starredgames.splice(index, 1);
+
+        }
+
+        saveStarredGames();
+
+        // Update both game lists
+        updateStar(directory);
+
+        renderPinnedGames();
+
+        return;
+    }
+
+    // Open game
+    redirectGame(directory);
+
+});
+
+// ==========================================
+// UPDATE STAR ICONS
+// ==========================================
+
+function updateStar(directory) {
+
+    const isStarred = starredgames.includes(directory);
+
+    const game = $("#" + CSS.escape(directory));
+
+    game.each(function () {
+
+        const star = $(this).find("img.star");
+
+        star.attr({
+            src: isStarred
+                ? "/img/star-fill.svg"
+                : "/img/star.svg",
+            alt: isStarred ? "Unpin game" : "Pin game",
+            title: isStarred ? "Unpin game" : "Pin game"
+        });
+
+        star.toggleClass("starred", isStarred);
 
     });
 
 }
 
-// ========================================
-// REDIRECIONAMENTO
-// ========================================
+// ==========================================
+// REDIRECT TO GAME
+// ==========================================
 
-function redirectGame(directory) {
+function redirectGame(dir) {
 
-    if (!directory) return;
-
-    const game = gamelist.find(function (item) {
-        return item.directory === directory;
-    });
-
-    if (!game) {
-        console.error("[Selenite] Jogo não encontrado:", directory);
-        return;
-    }
+    if (!dir) return;
 
     window.location.href =
         window.location.origin +
-        "/" +
-        encodeURIComponent(directory) +
+        "/" + encodeURIComponent(dir) +
         "/index.html";
 
 }
 
-// ========================================
-// ORDENAÇÃO
-// ========================================
+// ==========================================
+// SORTING
+// ==========================================
 
 function dynamicSort(property) {
 
+    let sortOrder = 1;
+
+    if (property[0] === "-") {
+
+        sortOrder = -1;
+        property = property.substring(1);
+
+    }
+
     return function (a, b) {
 
-        return String(a[property] || "").localeCompare(
-            String(b[property] || "")
+        const valueA = String(a[property] || "");
+        const valueB = String(b[property] || "");
+
+        return sortOrder * valueA.localeCompare(
+            valueB,
+            undefined,
+            { sensitivity: "base" }
         );
 
     };
 
 }
 
-// ========================================
-// JOGO ALEATÓRIO
-// ========================================
+// ==========================================
+// RANDOM GAME
+// ==========================================
 
 function selectRandomGame() {
 
-    if (!gamelist.length) {
-        console.warn("[Selenite] Nenhum jogo disponível.");
-        return;
-    }
+    if (!gamelist.length) return;
 
-    const index = Math.floor(Math.random() * gamelist.length);
+    const randomIndex = Math.floor(
+        Math.random() * gamelist.length
+    );
 
-    redirectGame(gamelist[index].directory);
+    redirectGame(gamelist[randomIndex].directory);
 
 }
 
-// ========================================
-// JOGOS RECOMENDADOS
-// ========================================
+// ==========================================
+// RECOMMENDED GAMES
+// ==========================================
 
 function recommendedGames() {
 
-    if (!gamelist.length) return;
+    viewrecommended = !viewrecommended;
 
-    if (viewrecommended === 0) {
+    $("#recommend").text(
+        viewrecommended
+            ? "Click to view all games again!"
+            : "Click to view recommended games!"
+    );
 
-        $("#games .game").each(function () {
+    filterGames();
 
-            const recommended =
-                $(this).attr("recommended");
+}
 
-            $(this).toggle(
-                recommended === "1" ||
-                recommended === "true"
-            );
+// ==========================================
+// INITIALIZATION
+// ==========================================
 
-        });
+// No waiting for document.readyState === "complete".
+// Start as soon as the DOM is ready.
 
-        $("#recommend").text(
-            "Click to view all games again!"
-        );
+$(function () {
 
-        viewrecommended = 1;
+    initializeGames();
 
-    } else {
-
-        filterGames($("#gamesearch").val() || "");
-
-        $("#recommend").text(
-            "Click to view recommended games!"
-        );
-
-        viewrecommended = 0;
-
-    }
-
-					   }
-			
+});
+						   
