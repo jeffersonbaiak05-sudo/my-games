@@ -4,67 +4,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- Tema Shoelace -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css">
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js"></script>
-
-  <!-- Dependências originais -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
-
-  <!-- Scripts originais do Selenite -->
-  <script src="/js/all.js"></script>
-  <script src="/js/main.js"></script>
-  <script src="/js/themes.js"></script>
-  <script src="/js/randomquote.js"></script>
-
-  <!-- Estilos originais -->
-  <link rel="stylesheet" href="/themes.css">
-  <link rel="stylesheet" href="/style.css">
-
-  <!-- Widget Discord -->
-  <script src="https://cdn.jsdelivr.net/npm/@widgetbot/crate@3" async defer>
-    new Crate({
-      server: '1148719137238040606',
-      channel: '1173731814196645909'
-    });
-  </script>
+  <meta name="theme-color" content="#10002b">
+  <meta name="description" content="Selenite - Games, projects and web tools.">
+  <meta name="keywords" content="unblocked games, coding, gaming, website, free games">
 
   <title>Selenite</title>
   <link rel="icon" href="/favicon.ico">
 
-  <meta name="keywords" content="front-end web developer, unblocked, games, coding, gaming, website, free games">
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+
+  <!-- Shoelace -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css">
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js"></script>
+
+  <!-- Dependências originais -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+
+  <!-- Scripts originais do Selenite -->
+  <script defer src="/js/all.js"></script>
+  <script defer src="/js/main.js"></script>
+  <script defer src="/js/themes.js"></script>
+  <script defer src="/js/randomquote.js"></script>
+
+  <!-- Estilos originais -->
+  <link rel="stylesheet" href="/themes.css">
+  <link rel="stylesheet" href="/style.css">
 </head>
 
 <body id="noscroll">
 
   <!-- Janela de boas-vindas -->
-  <sl-dialog
-    label="Welcome to Selenite!"
-    class="dialog-width"
-    style="--width: 60vw; display: none;"
-  >
+  <sl-dialog label="Welcome to Selenite!" class="dialog-width">
+
     Thank you for choosing Selenite! You will be able to play over 150 high quality games, and we have many tools to make your experience better.
-    <br>
-    Wanting to transfer your data from another website? Try the transfer utility in the footer!
-    <br>
-    Want to support the development of Selenite? Join the
+
+    <br><br>
+
+    Wanting to transfer your data from another website?
+    Try the transfer utility in the footer!
+
+    <br><br>
+
+    Want to support the development of Selenite?
+    Join the
     <a href="https://discord.gg/7jyufnwJNf">Discord</a>
     and support us on
     <a href="https://patreon.com/selenitecc">Patreon</a>!
-    <br>
+
+    <br><br>
+
     Learn more about Selenite at the about page in the header!
-    <br>
+
+    <br><br>
+
     Try out the Selenite Minified bookmarklet in the bookmarklets page!
-    <br>
+
+    <br><br>
+
     Have a great day!
 
-    <sl-button slot="footer" variant="neutral">Close</sl-button>
+    <sl-button id="welcome-close" slot="footer" variant="neutral">
+      Close
+    </sl-button>
+
   </sl-dialog>
+
 
   <!-- Cabeçalho -->
   <header>
+
     <a href="/index.html">Home</a>
     <a href="/bookmarklets.html">Bookmarklets</a>
     <a href="/projects.html">Games</a>
@@ -72,40 +84,63 @@
     <a href="/support.html">Support</a>
     <a id="blank" href="#">Open Blank</a>
     <a href="/about.html">About</a>
+
   </header>
+
 
   <!-- Conteúdo principal -->
   <main id="main" class="noscroll">
 
     <h1>selenite.</h1>
 
+    <!-- Frase aleatória -->
     <p id="randomquote">...</p>
 
+
+    <!-- Ícones principais -->
     <div class="samerow">
 
       <div class="img-container">
         <a href="https://patreon.com/selenitecc">
-          <img src="/img/Digital-Patreon-Logo_White.png">
+          <img
+            src="/img/Digital-Patreon-Logo_White.png"
+            alt="Support Selenite on Patreon"
+            decoding="async"
+          >
         </a>
       </div>
+
 
       <div class="img-container">
         <a href="/projects.html">
-          <img src="/img/baseline_sports_esports_white_48dp.png">
+          <img
+            src="/img/baseline_sports_esports_white_48dp.png"
+            alt="Explore games"
+            decoding="async"
+          >
         </a>
       </div>
 
+
       <div class="img-container">
         <a href="https://discord.gg/7jyufnwJNf">
-          <img src="/img/discord-mark-white.png">
+          <img
+            src="/img/discord-mark-white.png"
+            alt="Join Selenite Discord"
+            decoding="async"
+          >
         </a>
       </div>
 
     </div>
 
+
     <!-- Anúncios -->
     <div id="adcontainer">
-      <h3><a href="/ad.html">AD (click to read more):</a></h3>
+
+      <h3>
+        <a href="/ad.html">AD (click to read more):</a>
+      </h3>
 
       <script
         async
@@ -114,20 +149,104 @@
       </script>
 
       <div id="container-92108816b5da54426d1639bcbfb5785c"></div>
+
     </div>
 
   </main>
 
+
   <!-- Rodapé -->
   <footer class="noscroll">
-    <a href="https://github.com/selenite-cc/Selenite">Source Code</a>
-    <a id="panicmode">Panic Mode</a>
-    <a href="/transfer.html">Transfer your data</a>
-    <a href="/suggest.html">Bug Reports</a>
-    <a href="https://discord.gg/7jyufnwJNf">Discord</a>
-    <a href="/suggest.html">Suggestions</a>
-    <a href="/contact.html">Contact</a>
+
+    <a href="https://github.com/selenite-cc/Selenite">
+      Source Code
+    </a>
+
+    <a id="panicmode">
+      Panic Mode
+    </a>
+
+    <a href="/transfer.html">
+      Transfer your data
+    </a>
+
+    <a href="/suggest.html">
+      Bug Reports
+    </a>
+
+    <a href="https://discord.gg/7jyufnwJNf">
+      Discord
+    </a>
+
+    <a href="/suggest.html">
+      Suggestions
+    </a>
+
+    <a href="/contact.html">
+      Contact
+    </a>
+
   </footer>
+
+
+  <!-- Ajustes adicionais -->
+  <script>
+    (() => {
+
+      "use strict";
+
+      // Fecha a janela de boas-vindas
+      const welcomeDialog = document.querySelector(".dialog-width");
+      const closeButton = document.getElementById("welcome-close");
+
+      if (welcomeDialog && closeButton) {
+
+        closeButton.addEventListener("click", () => {
+          welcomeDialog.hide();
+        });
+
+      }
+
+
+      // Inicialização do WidgetBot
+      const widgetScript = document.createElement("script");
+
+      widgetScript.src =
+        "https://cdn.jsdelivr.net/npm/@widgetbot/crate@3";
+
+      widgetScript.async = true;
+
+      widgetScript.onload = () => {
+
+        if (typeof window.Crate === "function") {
+
+          new window.Crate({
+            server: "1148719137238040606",
+            channel: "1173731814196645909"
+          });
+
+        } else {
+
+          console.error(
+            "[Selenite] WidgetBot carregou, mas Crate não está disponível."
+          );
+
+        }
+
+      };
+
+      widgetScript.onerror = () => {
+
+        console.error(
+          "[Selenite] Não foi possível carregar o WidgetBot."
+        );
+
+      };
+
+      document.head.appendChild(widgetScript);
+
+    })();
+  </script>
 
 </body>
 </html>
