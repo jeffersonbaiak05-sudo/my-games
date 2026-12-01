@@ -1,428 +1,192 @@
-
-"use strict";
-
-// ==========================================
-// SELENITE - GAME LOADER OPTIMIZED
-// ==========================================
-
-var gamelist = [];
-var starredgames = [];
-var viewrecommended = false;
-
-// ==========================================
-// COOKIE SYSTEM
-// ==========================================
-
-function getStarredGames() {
-    try {
-        let saved = Cookies.get("starred");
-
-        if (!saved) return [];
-
-        let parsed = JSON.parse(saved);
-
-        return Array.isArray(parsed) ? parsed : [];
-    } catch (error) {
-        console.error("Error loading pinned games:", error);
-        return [];
-    }
-}
-
-function saveStarredGames() {
-    Cookies.set("starred", JSON.stringify(starredgames), {
-        expires: 365,
-        path: "/"
-    });
-}
-
-// ==========================================
-// LOAD GAMES
-// ==========================================
-
-function initializeGames() {
-
-    const gamesContainer = $("#games");
-
-    if (!gamesContainer.length) return;
-
-    gamesContainer.find("#message").text("games loading..");
-
-    $.ajax({
-        url: "/games.json",
-        method: "GET",
-        dataType: "json",
-        cache: true,
-
-        success: function (data) {
-
-            if (!Array.isArray(data)) {
-                showGameError("Invalid games database.");
-                return;
-            }
-
-            loadGames(data);
-
-        },
-
-        error: function (xhr, status, error) {
-
-            console.error("Selenite game loader:", error);
-
-            showGameError(
-                "Unable to load games. Please refresh the page."
-            );
-
-        }
-    });
-}
-
-// ==========================================
-// ERROR HANDLING
-// ==========================================
-
-function showGameError(message) {
-
-    $("#games #message").remove();
-
-    $("#games").append(
-        $("<p>")
-            .attr("id", "message")
-            .text(message)
-    );
-
-}
-
-// ==========================================
-// GAME ELEMENT
-// ==========================================
-
-function createGameElement(game, pinned = false) {
-
-    const isStarred = starredgames.includes(game.directory);
-
-    const element = $("<div>")
-        .addClass("game")
-        .attr({
-            id: game.directory,
-            recommended: game.recommended || ""
-        })
-        .data("recommended", game.recommended);
-
-    $("<img>")
-        .addClass("gameicon")
-        .attr({
-            src: "/" + game.directory + "/" + game.image,
-            alt: game.name + " logo",
-            loading: "lazy",
-            decoding: "async"
-        })
-        .appendTo(element);
-
-    $("<h1>")
-        .text(game.name)
-        .appendTo(element);
-
-    $("<img>")
-        .addClass("star")
-        .attr({
-            src: isStarred
-                ? "/img/star-fill.svg"
-                : "/img/star.svg",
-            alt: isStarred ? "Unpin game" : "Pin game",
-            title: isStarred ? "Unpin game" : "Pin game"
-        })
-        .toggleClass("starred", isStarred)
-        .appendTo(element);
-
-    return element;
-}
-
-// ==========================================
-// RENDER PINNED GAMES
-// ==========================================
-
-function renderPinnedGames() {
-
-    const pinned = $("#pinned");
-
-    pinned.empty();
-
-    starredgames.forEach(function (directory) {
-
-        const game = gamelist.find(function (item) {
-            return item.directory === directory;
-        });
-
-        if (game) {
-            pinned.append(createGameElement(game, true));
-        }
-
-    });
-
-    $("#pinnedmessage").toggle(starredgames.length === 0);
-
-}
-
-// ==========================================
-// LOAD GAME LIST
-// ==========================================
+$.getJSON("/games.json", function (data) {
+	if (document.readyState === "complete") {
+		loadGames(data);
+	} else {
+		let areGamesReady = setInterval(() => {
+			if (document.readyState === "complete") {
+				loadGames(data);
+        clearInterval(areGamesReady);
+			}
+		}, 50);
+	}
+});
 
 function loadGames(data) {
+	starredgames = getCookie("starred");
+	if (starredgames == "") {
+		starredgames = [];
+	} else {
+		starredgames = JSON.parse(starredgames);
+	}
+	$("#gamesearch").prop({
+		placeholder: "Click here to search through our " + data.length + " games!",
+	});
+	data.sort(dynamicSort("name"));
+	gamelist = data;
+	for (let i = 0; i < data.length; i++) {
+		let $element = $("<div>")
+			.attr({
+				class: "game",
+				id: data[i].directory,
+				recommended: data[i].recommended,
+			})
+			.data("recommended", data[i].recommended)
+			.append(
+				$("<img>").prop({
+					src: data[i].directory + "/" + data[i].image,
+					alt: data[i].name + " logo",
+				})
+			)
+			.append($("<h1>").text(data[i].name))
+			.append(
+				$("<img>").prop({
+					src: "img/star.svg",
+					alt: "star",
+					class: "star",
+				})
+			);
 
-    const gamesContainer = $("#games");
+		if (starredgames.includes(data[i].directory)) {
+			$element.find("img.star").attr("id", "starred");
+			$element.find("img.star").attr("src", "img/star-fill.svg");
+			let $pinnedelement = $element.clone();
+			$("#pinned").append($pinnedelement);
+			if ($("#pinnedmessage")) {
+				$("#pinnedmessage").hide();
+			}
+		}
 
-    if (!gamesContainer.length) return;
+		$("#games").append($element);
+	}
+	$("#games #message").remove();
 
-    // Load favorites
-    starredgames = getStarredGames();
+	if ((search = 1)) {
+		var txt = $("#gamesearch").val();
+		if (txt == "") {
+			$("#games .suggest").show();
+		} else {
+			$("#games .suggest").hide();
+		}
+		$("#games .game").hide();
+		$("#games .game").each(function () {
+			if ($(this).text().toUpperCase().indexOf(txt.toUpperCase()) != -1 || $(this).attr("id").toUpperCase().indexOf(txt.toUpperCase()) != -1) {
+				$(this).show();
+			}
+		});
+	}
 
-    // Sort games alphabetically
-    data.sort(dynamicSort("name"));
-
-    gamelist = data;
-
-    // Update search placeholder
-    $("#gamesearch").prop(
-        "placeholder",
-        "Click here to search through our " + data.length + " games!"
-    );
-
-    // Remove previous game elements
-    gamesContainer.find(".game").remove();
-
-    // Create game elements
-    const fragment = $(document.createDocumentFragment());
-
-    data.forEach(function (game) {
-
-        if (!game.name || !game.directory || !game.image) {
-            console.warn("Invalid game entry:", game);
-            return;
-        }
-
-        fragment.append(createGameElement(game));
-
-    });
-
-    gamesContainer.append(fragment);
-
-    // Remove loading message
-    gamesContainer.find("#message").remove();
-
-    // Render pinned games
-    renderPinnedGames();
-
-    // Apply initial filters
-    filterGames();
-
+	// starred games
+	let starred;
+	$(document).on("click", ".game", function (event) {
+		if ($(event.target).is("img.star")) {
+			if (!$(event.target).attr("id")) {
+				$(event.target).prop({ id: "starred" });
+				$(event.target).prop({ src: "img/star-fill.svg" });
+				starred = Cookies.get("starred");
+				if (starred) {
+					starred = JSON.parse(starred);
+				} else {
+					starred = [];
+				}
+				starred.push($(this).attr("id"));
+				Cookies.set("starred", JSON.stringify(starred));
+				$element = $(this).clone();
+				$("#pinned").append($element);
+				$("#pinnedmessage").hide();
+				temp = $("#pinned")[0].childNodes;
+				pinnedarray = [...temp];
+				pinnedarray.sort(dynamicSort("id"));
+				$("#pinned").empty();
+				for (let i = 0; i < pinnedarray.length; i++) {
+					pinnedarraynodes = pinnedarray[i].childNodes;
+					pinnedarraynodes = [...pinnedarraynodes];
+					let $element = $("<div>")
+						.prop({
+							class: "game",
+							id: pinnedarray[i].id,
+						})
+						.append(
+							$("<img>").prop({
+								src: pinnedarraynodes[0].src,
+								alt: pinnedarraynodes[0].alt,
+								class: "gameicon",
+							})
+						)
+						.append($("<h1>").text(pinnedarraynodes[1].innerHTML))
+						.append(
+							$("<img>").prop({
+								src: "img/star-fill.svg",
+								alt: "star",
+								class: "star",
+								id: "starred",
+							})
+						);
+					$("#pinned").append($element);
+				}
+			} else {
+				$(event.target).removeAttr("id");
+				$(event.target).attr("src", "img/star.svg");
+				$thisdiv = "#" + $(this).attr("id");
+				$thisdiv = $thisdiv.replace(".", "\\.");
+				starred = Cookies.get("starred");
+				starred = JSON.parse(starred);
+				ourindex = starred.indexOf($(this).attr("id"));
+				starred.splice(ourindex, 1);
+				Cookies.set("starred", JSON.stringify(starred));
+				$("#pinned " + $thisdiv).remove();
+				if ($("#pinned").is(":empty")) {
+					$("#pinnedmessage").show();
+				}
+				$($thisdiv + " #starred").attr("src", "img/star.svg");
+				$($thisdiv + " #starred").removeAttr("id");
+			}
+		} else {
+			redirectGame($(this).attr("id"));
+		}
+	});
+	$(document).on("click", "#game img .star", function (event) {
+		$(this).prop({ class: "material-symbols-outlined fill" });
+	});
 }
-
-// ==========================================
-// SEARCH AND FILTER
-// ==========================================
-
-function filterGames() {
-
-    const search = ($("#gamesearch").val() || "")
-        .toString()
-        .toLowerCase()
-        .trim();
-
-    $("#games .game").each(function () {
-
-        const element = $(this);
-
-        const name = element.find("h1").text().toLowerCase();
-
-        const directory = element.attr("id").toLowerCase();
-
-        const matchesSearch =
-            name.includes(search) ||
-            directory.includes(search);
-
-        const matchesRecommended =
-            !viewrecommended ||
-            element.attr("recommended") === "1";
-
-        element.toggle(matchesSearch && matchesRecommended);
-
-    });
-
-    // Keep suggestion button behavior
-    $("#games .suggest").toggle(search === "");
-
-}
-
-// ==========================================
-// SEARCH EVENT
-// ==========================================
-
-$(document).on("input", "#gamesearch", function () {
-
-    filterGames();
-
-});
-
-// ==========================================
-// PINNED GAMES
-// ==========================================
-
-$(document).on("click", ".game", function (event) {
-
-    const directory = $(this).attr("id");
-
-    if (!directory) return;
-
-    // Star clicked
-    if ($(event.target).hasClass("star")) {
-
-        event.preventDefault();
-        event.stopPropagation();
-
-        const index = starredgames.indexOf(directory);
-
-        if (index === -1) {
-
-            starredgames.push(directory);
-
-        } else {
-
-            starredgames.splice(index, 1);
-
-        }
-
-        saveStarredGames();
-
-        // Update both game lists
-        updateStar(directory);
-
-        renderPinnedGames();
-
-        return;
-    }
-
-    // Open game
-    redirectGame(directory);
-
-});
-
-// ==========================================
-// UPDATE STAR ICONS
-// ==========================================
-
-function updateStar(directory) {
-
-    const isStarred = starredgames.includes(directory);
-
-    const game = $("#" + CSS.escape(directory));
-
-    game.each(function () {
-
-        const star = $(this).find("img.star");
-
-        star.attr({
-            src: isStarred
-                ? "/img/star-fill.svg"
-                : "/img/star.svg",
-            alt: isStarred ? "Unpin game" : "Pin game",
-            title: isStarred ? "Unpin game" : "Pin game"
-        });
-
-        star.toggleClass("starred", isStarred);
-
-    });
-
-}
-
-// ==========================================
-// REDIRECT TO GAME
-// ==========================================
 
 function redirectGame(dir) {
-
-    if (!dir) return;
-
-    window.location.href =
-        window.location.origin +
-        "/" + encodeURIComponent(dir) +
-        "/index.html";
-
+	window.location.href = window.location.origin + "/" + dir + "/index.html";
 }
-
-// ==========================================
-// SORTING
-// ==========================================
-
 function dynamicSort(property) {
+	var sortOrder = 1;
 
-    let sortOrder = 1;
-
-    if (property[0] === "-") {
-
-        sortOrder = -1;
-        property = property.substring(1);
-
-    }
-
-    return function (a, b) {
-
-        const valueA = String(a[property] || "");
-        const valueB = String(b[property] || "");
-
-        return sortOrder * valueA.localeCompare(
-            valueB,
-            undefined,
-            { sensitivity: "base" }
-        );
-
-    };
-
+	if (property[0] === "-") {
+		sortOrder = -1;
+		property = property.substr(1);
+	}
+	return function (a, b) {
+		if (sortOrder == -1) {
+			return b[property].localeCompare(a[property]);
+		} else {
+			return a[property].localeCompare(b[property]);
+		}
+	};
 }
-
-// ==========================================
-// RANDOM GAME
-// ==========================================
 
 function selectRandomGame() {
-
-    if (!gamelist.length) return;
-
-    const randomIndex = Math.floor(
-        Math.random() * gamelist.length
-    );
-
-    redirectGame(gamelist[randomIndex].directory);
-
+	redirectGame(gamelist[Math.floor(Math.random() * gamelist.length - 1)].directory);
 }
 
-// ==========================================
-// RECOMMENDED GAMES
-// ==========================================
-
+let viewrecommended = 0;
 function recommendedGames() {
-
-    viewrecommended = !viewrecommended;
-
-    $("#recommend").text(
-        viewrecommended
-            ? "Click to view all games again!"
-            : "Click to view recommended games!"
-    );
-
-    filterGames();
-
+	if (viewrecommended == 0) {
+		$("#games .game").hide();
+		$("#games .game").each(function () {
+			if ($(this).attr("recommended")) {
+				$(this).show();
+			}
+		});
+		$("#recommend").text("Click to view all games again!");
+		viewrecommended = 1;
+	} else {
+		$("#games .game").hide();
+		$("#games .game").show();
+		viewrecommended = 0;
+		$("#recommend").text("Click to view recommended games!");
+	}
 }
-
-// ==========================================
-// INITIALIZATION
-// ==========================================
-
-// No waiting for document.readyState === "complete".
-// Start as soon as the DOM is ready.
-
-$(function () {
-
-    initializeGames();
-
-});
-						   
