@@ -415,3 +415,338 @@ body.recreio-home#noscroll {
   }
 
 }
+
+/* ==========================================
+   RECREIO DIGITAL
+   Game Library
+   ========================================== */
+
+body.recreio-library {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--rd-bg);
+  color: var(--rd-text);
+  overflow-x: hidden;
+}
+
+.recreio-library main#main.rd-library-main {
+  justify-content: flex-start;
+  align-items: stretch;
+  width: min(1400px, 92%);
+  padding: 42px 0;
+  gap: 36px;
+}
+
+/* LIBRARY HEADING */
+
+.rd-library-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.recreio-library .rd-library-heading h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  color: var(--rd-text);
+  text-align: left;
+}
+
+.rd-library-heading h1 span {
+  color: var(--rd-accent-light);
+}
+
+.recreio-library .rd-library-heading p {
+  color: var(--rd-muted);
+  font-size: 16px;
+  text-align: left;
+}
+
+/* TOOLBAR */
+
+.rd-library-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.recreio-library #gamesearch {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 16px 20px;
+  margin: 0;
+  background: var(--rd-surface);
+  border: 1px solid var(--rd-border);
+  border-radius: 12px;
+  color: var(--rd-text);
+  font-size: 15px;
+  text-align: left;
+  transition: border-color 150ms;
+}
+
+.recreio-library #gamesearch:focus {
+  border-color: var(--rd-accent);
+  outline: none;
+}
+
+.recreio-library #gamesearch::placeholder {
+  color: var(--rd-muted);
+  opacity: 0.8;
+}
+
+.rd-filter-actions,
+.rd-save-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* CONTROLS */
+
+.recreio-library .rd-control {
+  padding: 13px 18px;
+  margin: 0;
+  background: var(--rd-card);
+  color: var(--rd-text);
+  border: 1px solid var(--rd-border);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms;
+}
+
+.recreio-library .rd-control:hover {
+  background: var(--rd-border);
+  transform: none;
+  filter: none;
+}
+
+.recreio-library .rd-control-primary {
+  background: #7e22ce;
+  border-color: #7e22ce;
+  color: white;
+}
+
+.recreio-library .rd-control-primary:hover {
+  background: #9333ea;
+}
+
+/* SECTIONS */
+
+.rd-library-section {
+  width: 100%;
+}
+
+.rd-section-heading {
+  margin-bottom: 18px;
+}
+
+.recreio-library .rd-section-heading h2 {
+  color: var(--rd-text);
+  font-size: 24px;
+  font-weight: 700;
+  text-align: left;
+  margin-bottom: 6px;
+}
+
+.recreio-library .rd-section-heading p {
+  color: var(--rd-muted);
+  font-size: 14px;
+  text-align: left;
+}
+
+/* GAME GRID */
+
+.recreio-library #games,
+.recreio-library #pinned {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(155px, 1fr));
+  gap: 16px;
+  width: 100%;
+  align-items: start;
+  justify-content: start;
+}
+
+.recreio-library #pinned:empty {
+  display: none;
+}
+
+/* GAME CARDS */
+
+.recreio-library .game,
+.recreio-library .suggest {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--rd-surface);
+  border: 1px solid var(--rd-border);
+  border-radius: 14px;
+  box-shadow: none;
+  cursor: pointer;
+  transition: border-color 150ms, transform 150ms;
+}
+
+.recreio-library .game:hover,
+.recreio-library .suggest:hover {
+  transform: translateY(-3px);
+  border-color: var(--rd-accent);
+  box-shadow: none;
+  filter: none;
+}
+
+.recreio-library .game img.gameicon,
+.recreio-library .suggest img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 0;
+  background: var(--rd-card);
+  image-rendering: auto;
+  filter: none;
+}
+
+.recreio-library .game h1,
+.recreio-library .suggest h1 {
+  float: none;
+  margin: 0;
+  padding: 12px;
+  width: 100%;
+  color: var(--rd-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* FAVORITE STAR */
+
+.recreio-library .game img.star {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  float: none;
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  margin: 0;
+  background: rgba(16, 12, 24, 0.85);
+  border-radius: 9px;
+  object-fit: contain;
+  filter: none;
+  transition: background 150ms;
+}
+
+.recreio-library .game img.star:hover {
+  background: #7e22ce;
+}
+
+/* SUGGEST GAME */
+
+.rd-suggest-link {
+  display: block;
+  text-decoration: none;
+}
+
+.recreio-library .suggest img {
+  padding: 35%;
+  object-fit: contain;
+  filter: invert(1);
+}
+
+/* EMPTY AND LOADING STATES */
+
+.recreio-library .rd-empty,
+.recreio-library #message {
+  padding: 24px;
+  background: var(--rd-surface);
+  border: 1px dashed var(--rd-border);
+  border-radius: 12px;
+  color: var(--rd-muted);
+  font-size: 14px;
+}
+
+.recreio-library #message {
+  grid-column: 1 / -1;
+}
+
+/* SAVE PANEL */
+
+.rd-save-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px;
+  background: var(--rd-surface);
+  border: 1px solid var(--rd-border);
+  border-radius: 16px;
+}
+
+.recreio-library .rd-save-panel h2 {
+  color: var(--rd-text);
+  font-size: 20px;
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.recreio-library .rd-save-panel p {
+  color: var(--rd-muted);
+  font-size: 13px;
+  text-align: left;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+  .rd-library-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rd-filter-actions {
+    width: 100%;
+  }
+
+  .rd-filter-actions button {
+    flex: 1;
+  }
+
+  .recreio-library #games,
+  .recreio-library #pinned {
+    grid-template-columns:
+      repeat(auto-fill, minmax(125px, 1fr));
+    gap: 12px;
+  }
+
+  .recreio-library main#main.rd-library-main {
+    padding: 28px 0;
+    gap: 28px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .recreio-library .game:hover,
+  .recreio-library .suggest:hover {
+    transform: none;
+  }
+
+}
