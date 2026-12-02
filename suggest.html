@@ -1,64 +1,7 @@
 <!DOCTYPE html>
-<html class="sl-theme-dark" lang="en">
-  <head>
-    <!-- initialize theme vars
-    https://coolors.co/10002b-240046-3c096c-5a189a-7b2cbf-9d4edd-c77dff-e0aaff -->
-
-    <!-- initialize externals -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
-    <script src=" https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js "></script>
-    
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css" />
-     <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js"></script>
-
-
-
-    <!-- initialize my stuff -->
-    <script src="/js/all.js"></script>
-    <script src="/js/main.js"></script>
-<script src="/js/themes.js"></script>
-    <link rel="stylesheet" href="/themes.css" />
-    <link rel="stylesheet" href="/style.css" />
-
-
-    <!-- seo + other things -->
-    <title>Selenite</title>
-    <link rel="icon" href="/favicon.ico" />
-
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-
-    <!-- toastify -->
-    <script>
-      </script>
-  </head>
-  <alerts>
-
-  </alerts>
-  <body id="noscroll">
-    <header>
-      <a href="/index.html">Home</a>
-      <a href="/bookmarklets.html">Bookmarklets</a>
-      <a href="/projects.html">Games</a>
-      <a href="/settings.html">Settings</a>
-      <a href="/support.html">Support</a>
-      <a id="blank" href="#">Open Blank</a>
-      <a href="/about.html">About</a>
-    </header>
-    <main id="main" class="noscroll"> 
-    <h1>Suggestions & Bug Reports</h1>
-      <p>Suggestions and Bug Reports have moved to the <a href="https://discord.gg/7jyufnwJNf">Discord</a>!</p>
-      <p>If for some reason you cannot join the Discord, or it is an urgent issue, then you may <a href="/contact.html">contact me</a>.</p>
-    </main>
-    
-    <footer class="noscroll">
-      <a href="https://github.com/selenite-cc/Selenite">Source Code</a>
-      <a id="panicmode">Panic Mode</a>
-      <a href="/transfer.html">Transfer your data</a>
-      <a href="/suggest.html">Bug Reports</a>
-      <a href="https://discord.gg/7jyufnwJNf">Discord</a>
-      <a href="/suggest.html">Suggestions</a>
-      <a href="/contact.html">Contact</a>
-    </footer>
-    
-  </body>
-</html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sugestões | Recreio Digital</title><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/recreio.css"><style>
+*{box-sizing:border-box}body{margin:0;background:#100c18;color:#f5f0ff;font:16px Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}body .rd-header,body .rd-footer{position:static;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:20px 6%;background:#171121;border-bottom:1px solid #ffffff12}.rd-navigation,.rd-footer-links{display:flex;flex-wrap:wrap;gap:15px}a{color:#c084fc;text-decoration:none}.rd-navigation a{color:#e9dff5}main{width:min(760px,92%);margin:45px auto;flex:1}h1{font-size:clamp(28px,5vw,44px);text-align:center}h1 span{color:#c084fc}p{line-height:1.7;color:#bdb0ce}.intro{text-align:center}.panel{background:#191322;border:1px solid #a855f740;border-radius:18px;padding:28px;margin:28px 0}label{display:block;font-weight:bold;margin:18px 0 8px}input,select,textarea{width:100%;background:#100c18;color:#f5f0ff;border:1px solid #a855f760;border-radius:9px;padding:12px;font:inherit}textarea{min-height:150px;resize:vertical}button{background:#7e22ce;color:white;border:0;border-radius:10px;padding:14px 22px;font:inherit;font-weight:bold;cursor:pointer;width:100%;margin-top:20px}button:disabled{opacity:.6}small{color:#bdb0ce}a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #c084fc;outline-offset:3px}[hidden]{display:none!important}#status{color:#e9d5ff} @media(max-width:600px){body .rd-header,body .rd-footer{justify-content:center}.rd-navigation,.rd-footer-links{justify-content:center}.panel{padding:20px}}
+</style></head><body><header class="rd-header"><a class="rd-brand" href="/index.html"><img src="/logo.png" alt="Recreio Digital" width="180"></a><nav class="rd-navigation"><a href="/index.html">Início</a><a href="/projects.html">Jogos</a><a href="/bookmarklets.html">Ferramentas</a><a href="/settings.html">Configurações</a><a href="/support.html">Apoie</a><a href="/about.html">Sobre</a></nav></header><main><h1>💡 Sugestões e <span>bugs</span></h1><p class="intro">Ajude a melhorar o Recreio Digital. Solicite jogos, sugira melhorias ou relate problemas.</p><section class="panel"><form name="sugestoes" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="sugestoes"><p hidden><label>Não preencha<input name="bot-field"></label></p><label for="category">Categoria</label><select id="category" name="categoria" required><option>Solicitar jogo</option><option>Relatar bug</option><option>Sugerir melhoria</option><option>Outro</option></select><label for="name">Nome (opcional)</label><input id="name" name="nome" maxlength="80" autocomplete="name"><label for="email">E-mail (opcional)</label><input id="email" type="email" name="email" maxlength="150" autocomplete="email" ><label for="subject">Título</label><input id="subject" name="titulo" maxlength="120" required><label for="message">Descrição</label><textarea id="message" name="mensagem" maxlength="3000" required placeholder="Informe o jogo, problema ou melhoria."></textarea><small>Não envie senhas ou dados bancários. Os dados serão usados para analisar sua mensagem e responder quando possível.</small><button type="submit">Enviar sugestão</button><p id="status" role="status" aria-live="polite"></p></form></section><p class="intro">Precisa falar conosco? <a href="/contact.html">Entre em contato</a>.</p></main><footer class="rd-footer"><strong>Recreio Digital</strong><nav class="rd-footer-links"><a href="/suggest.html">Sugestões</a><a href="/contact.html">Contato</a><a href="/support.html">Apoie</a><a href="/about.html">Sobre</a></nav></footer><script>
+const form=document.querySelector('form'),status=document.getElementById('status'),button=form.querySelector('button');
+form.addEventListener('submit',async e=>{e.preventDefault();if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){status.textContent='Modo de teste local: formulário validado, mas nenhuma mensagem foi enviada. O envio real depende do Netlify Forms.';return;}button.disabled=true;status.textContent='Enviando...';try{const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});if(!response.ok)throw Error('HTTP '+response.status);status.textContent='Mensagem enviada! Obrigado.';form.reset();}catch(error){status.textContent='Não foi possível enviar. Tente novamente mais tarde.';}finally{button.disabled=false;}});
+</script></body></html>
