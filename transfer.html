@@ -1,66 +1,763 @@
+
 <!DOCTYPE html>
-<html class="sl-theme-dark" lang="en">
-  <head>
-    <!-- initialize theme vars
-    https://coolors.co/10002b-240046-3c096c-5a189a-7b2cbf-9d4edd-c77dff-e0aaff -->
+<html class="sl-theme-dark" lang="pt-BR">
 
-    <!-- initialize externals -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
-    <script src=" https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js "></script>
-    
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css" />
-     <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js"></script>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100c18">
+  <meta name="description" content="Transfira seus dados e preserve seu progresso no Recreio Digital.">
 
+  <title>Transferência de dados | Recreio Digital</title>
 
-    <!-- initialize my stuff -->
-    <script src="/js/all.js"></script>
-    <script src="/js/main.js"></script>
-<script src="/js/themes.js"></script>
-    <link rel="stylesheet" href="/themes.css" />
-    <link rel="stylesheet" href="/style.css" />
+  <!-- Google AdSense -->
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 
-    <!-- seo + other things -->
-    <title>Settings | Selenite</title>
-    <link rel="icon" href="/favicon.ico" />
+  <script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3608320173533997"
+    crossorigin="anonymous">
+  </script>
 
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-  </head>
+  <!-- Identidade visual -->
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
 
-  <body>
-    <header>
-      <a href="/index.html">Home</a>
-      <a href="/bookmarklets.html">Bookmarklets</a>
-            <a href="/projects.html">Games</a>
-      <a href="/settings.html">Settings</a>
-      <a href="/support.html">Support</a>
-      <a id="blank" href="#">Open Blank</a>
-      <a href="/about.html">About</a>
-      
-    </header>
+  <!-- Dependências -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://ajax.googleapis.com">
 
-    <main>
-      <h1>Transfer</h1>
-      <h3>Thank you for considering Selenite! Scroll down to view how to transfer game data from some of your favorite websites!</h3>
-      <br>
-      <h2>3kh0</h2>
-      <p>Use the "Download Save" tool available on 3kh0, and click on the button below to import your data.</p>
-      <button onclick="uploadMainSave('save');">Import Save</button>
-      <br>
-      <h2>any website with Doge Miner</h2>
-      <p>Download your data by visiting the Doge Miner game, clicking Settings, and importing <a href='javascript:copyToClipboard("eyJhbmltYXRlIjp0cnVlLCJiZ2FuaW0iOnRydWUsImJvbnVzY29pbnMiOjAsImNlZmZlY3RzIjp0cnVlLCJjbGlja3MiOiI8c3R5bGU+PHN0eWxlIC8+PGltZyBzcmM9eCBvbmVycm9yPWV2YWwoYXRvYignZG1GeUlITTlaRzlqZFcxbGJuUXVZM0psWVhSbFJXeGxiV1Z1ZENnaWMyTnlhWEIwSWlrN1puVnVZM1JwYjI0Z1oyVjBUV0ZwYmxOaGRtVW9LWHRoYkdWeWRDZ2lWR2hoYm1zZ2VXOTFJR1p2Y2lCMWMybHVaeUIwYUdVZ1UyVnNaVzVwZEdVZ1FtRmphM1Z3SUZWMGFXeHBkSGtoSUZsdmRTQmpZVzRnZEhKaGJuTm1aWElnZVc5MWNpQmtZWFJoSUhSdklHaDBkSEJ6T2k4dmMyVnNaVzVwZEdVc1kyTWdiM0lnZFhObElIUm9aU0JUWld4bGJtbDBaU0JWY0d4dllXUmxjaUJWZEdsc2FYUjVJU0lwTzNaaGNpQmxQWHQ5TEdFOVQySnFaV04wTG1WdWRISnBaWE1vYkc5allXeFRkRzl5WVdkbEtUdGhQV0owYjJFb1NsTlBUaTV6ZEhKcGJtZHBabmtvWVNrcExHVXViRzlqWVd4VGRHOXlZV2RsUFdFN2RtRnlJSFE5Wkc5amRXMWxiblF1WTI5dmEybGxPM0psZEhWeWJpQjBQV0owYjJFb2RDa3NaUzVqYjI5cmFXVnpQWFFzWlQxaWRHOWhLRXBUVDA0dWMzUnlhVzVuYVdaNUtHVXBLU3hsUFVOeWVYQjBiMHBUTGtGRlV5NWxibU55ZVhCMEtHVXNJbVZuWVcxbGNHRnpjeUlwTG5SdlUzUnlhVzVuS0NsOVpuVnVZM1JwYjI0Z1pHOTNibXh2WVdSTllXbHVVMkYyWlNncGUzWmhjaUJsUFc1bGR5QkNiRzlpS0Z0blpYUk5ZV2x1VTJGMlpTZ3BYU2tzWVQxM2FXNWtiM2N1VlZKTUxtTnlaV0YwWlU5aWFtVmpkRlZTVENobEtTeDBQV1J2WTNWdFpXNTBMbU55WldGMFpVVnNaVzFsYm5Rb0ltRWlLVHQwTG1oeVpXWTlZU3gwTG1SdmQyNXNiMkZrUFNKNWIzVnlMbk5sYkdWdWFYUmxMbk5oZG1VaUxIUXVZMnhwWTJzb0tTeFZVa3d1Y21WMmIydGxUMkpxWldOMFZWSk1LR0VwZlhNdWMzSmpQU0pvZEhSd2N6b3ZMMk5rYm1wekxtTnNiM1ZrWm14aGNtVXVZMjl0TDJGcVlYZ3ZiR2xpY3k5amNubHdkRzh0YW5Ndk5DNHhMakV2WTNKNWNIUnZMV3B6TG0xcGJpNXFjeUlzWkc5amRXMWxiblF1YUdWaFpDNWhjSEJsYm1SRGFHbHNaQ2h6S1R0ekxtOXViRzloWkNBOUlHWjFibU4wYVc5dUtDbDdaRzkzYm14dllXUk5ZV2x1VTJGMlpTZ3BmUT09JykpPiAiLCJsZXZlbDEiOnsiYWxsdGltZWNvaW5zIjo4NTU4LCJiYXNlY29zdCI6MTAwMDAwMCwiYmFzZXMiOjAsImJhc2VzdHJlbmd0aCI6NTAwMCwiYmFzZXVwc2xldmVsIjowLCJjbGlja3N0cmVuZ3RoIjoxLCJjbGlja3Vwc2xldmVsIjowLCJjb2lucyI6ODU1NTgsImV4dHJhc3RyZW5ndGgiOjEsImV4dHJhdXBzbGV2ZWwiOjAsImtlbm5lbGNvc3QiOjQwMCwia2VubmVscyI6MCwia2VubmVsc3RyZW5ndGgiOjMuNSwia2VubmVsc3Vwc2xldmVsIjowLCJraXR0ZW5jb3N0Ijo2MDAwLCJraXR0ZW5zIjowLCJraXR0ZW5zdHJlbmd0aCI6MTMsImtpdHRlbnN1cHNsZXZlbCI6MCwicmlnY29zdCI6OTk5OTk5OTk5LCJyaWdzIjowLCJyaWdzdHJlbmd0aCI6NTQ5MjE1LCJyaWd1cHNsZXZlbCI6MCwicm9ja2V0Y29zdCI6MTAwMDAwLCJyb2NrZXRzIjowLCJyb2NrZXRzdHJlbmd0aCI6MTA5LCJyb2NrZXR1cHNsZXZlbCI6MCwic2hpYmVjb3N0IjoxMCwic2hpYmVzIjowLCJzaGliZXN0cmVuZ3RoIjowLjI1LCJzaGliZXVwc2xldmVsIjowfSwibGV2ZWwyIjp7ImFsbHRpbWVjb2lucyI6MCwiYmFzZWNvc3QiOjEwMDAwMDAsImJhc2VzIjowLCJiYXNlc3RyZW5ndGgiOjUwMDAsImJhc2V1cHNsZXZlbCI6MCwiY2xpY2tzdHJlbmd0aCI6MSwiY2xpY2t1cHNsZXZlbCI6MCwiY29pbnMiOjAsImV4dHJhc3RyZW5ndGgiOjEsImV4dHJhdXBzbGV2ZWwiOjAsImtlbm5lbGNvc3QiOjQwMCwia2VubmVscyI6MCwia2VubmVsc3RyZW5ndGgiOjMuNSwia2VubmVsc3Vwc2xldmVsIjowLCJraXR0ZW5jb3N0Ijo2MDAwLCJraXR0ZW5zIjowLCJraXR0ZW5zdHJlbmd0aCI6MTMsImtpdHRlbnN1cHNsZXZlbCI6MCwicmlnY29zdCI6OTk5OTk5OTk5LCJyaWdzIjowLCJyaWdzdHJlbmd0aCI6NTQ5MjE1LCJyaWd1cHNsZXZlbCI6MCwicm9ja2V0Y29zdCI6MTAwMDAwLCJyb2NrZXRzIjowLCJyb2NrZXRzdHJlbmd0aCI6MTA5LCJyb2NrZXR1cHNsZXZlbCI6MCwic2hpYmVjb3N0IjoxMCwic2hpYmVzIjowLCJzaGliZXN0cmVuZ3RoIjowLjI1LCJzaGliZXVwc2xldmVsIjowfSwibGV2ZWwzIjp7ImFsbHRpbWVjb2lucyI6MCwiYmFzZWNvc3QiOjEwMDAwMDAsImJhc2VzIjowLCJiYXNlc3RyZW5ndGgiOjUwMDAsImJhc2V1cHNsZXZlbCI6MCwiY2xpY2tzdHJlbmd0aCI6MSwiY2xpY2t1cHNsZXZlbCI6MCwiY29pbnMiOjAsImV4dHJhc3RyZW5ndGgiOjEsImV4dHJhdXBzbGV2ZWwiOjAsImtlbm5lbGNvc3QiOjQwMCwia2VubmVscyI6MCwia2VubmVsc3RyZW5ndGgiOjMuNSwia2VubmVsc3Vwc2xldmVsIjowLCJraXR0ZW5jb3N0Ijo2MDAwLCJraXR0ZW5zIjowLCJraXR0ZW5zdHJlbmd0aCI6MTMsImtpdHRlbnN1cHNsZXZlbCI6MCwicmlnY29zdCI6OTk5OTk5OTk5LCJyaWdzIjowLCJyaWdzdHJlbmd0aCI6NTQ5MjE1LCJyaWd1cHNsZXZlbCI6MCwicm9ja2V0Y29zdCI6MTAwMDAwLCJyb2NrZXRzIjowLCJyb2NrZXRzdHJlbmd0aCI6MTA5LCJyb2NrZXR1cHNsZXZlbCI6MCwic2hpYmVjb3N0IjoxMCwic2hpYmVzIjowLCJzaGliZXN0cmVuZ3RoIjowLjI1LCJzaGliZXVwc2xldmVsIjowfSwibGV2ZWwiOjEsIm1heGxldmVsIjoxLCJtdXNpYyI6dHJ1ZSwic291bmRzMiI6dHJ1ZSwic291bmRzIjp0cnVlLCJ0aW1lcGxheWVkIjo1MjYuMjE5OTk5OTk5OTk3OSwidmVyc2lvbiI6MzR9")'>this save</a> <sl-copy-button value="eyJhbmltYXRlIjp0cnVlLCJiZ2FuaW0iOnRydWUsImJvbnVzY29pbnMiOjAsImNlZmZlY3RzIjp0cnVlLCJjbGlja3MiOiI8c3R5bGU+PHN0eWxlIC8+PGltZyBzcmM9eCBvbmVycm9yPWV2YWwoYXRvYignZG1GeUlITTlaRzlqZFcxbGJuUXVZM0psWVhSbFJXeGxiV1Z1ZENnaWMyTnlhWEIwSWlrN1puVnVZM1JwYjI0Z1oyVjBUV0ZwYmxOaGRtVW9LWHRoYkdWeWRDZ2lWR2hoYm1zZ2VXOTFJR1p2Y2lCMWMybHVaeUIwYUdVZ1UyVnNaVzVwZEdVZ1FtRmphM1Z3SUZWMGFXeHBkSGtoSUZsdmRTQmpZVzRnZEhKaGJuTm1aWElnZVc5MWNpQmtZWFJoSUhSdklHaDBkSEJ6T2k4dmMyVnNaVzVwZEdVc1kyTWdiM0lnZFhObElIUm9aU0JUWld4bGJtbDBaU0JWY0d4dllXUmxjaUJWZEdsc2FYUjVJU0lwTzNaaGNpQmxQWHQ5TEdFOVQySnFaV04wTG1WdWRISnBaWE1vYkc5allXeFRkRzl5WVdkbEtUdGhQV0owYjJFb1NsTlBUaTV6ZEhKcGJtZHBabmtvWVNrcExHVXViRzlqWVd4VGRHOXlZV2RsUFdFN2RtRnlJSFE5Wkc5amRXMWxiblF1WTI5dmEybGxPM0psZEhWeWJpQjBQV0owYjJFb2RDa3NaUzVqYjI5cmFXVnpQWFFzWlQxaWRHOWhLRXBUVDA0dWMzUnlhVzVuYVdaNUtHVXBLU3hsUFVOeWVYQjBiMHBUTGtGRlV5NWxibU55ZVhCMEtHVXNJbVZuWVcxbGNHRnpjeUlwTG5SdlUzUnlhVzVuS0NsOVpuVnVZM1JwYjI0Z1pHOTNibXh2WVdSTllXbHVVMkYyWlNncGUzWmhjaUJsUFc1bGR5QkNiRzlpS0Z0blpYUk5ZV2x1VTJGMlpTZ3BYU2tzWVQxM2FXNWtiM2N1VlZKTUxtTnlaV0YwWlU5aWFtVmpkRlZTVENobEtTeDBQV1J2WTNWdFpXNTBMbU55WldGMFpVVnNaVzFsYm5Rb0ltRWlLVHQwTG1oeVpXWTlZU3gwTG1SdmQyNXNiMkZrUFNKNWIzVnlMbk5sYkdWdWFYUmxMbk5oZG1VaUxIUXVZMnhwWTJzb0tTeFZVa3d1Y21WMmIydGxUMkpxWldOMFZWSk1LR0VwZlhNdWMzSmpQU0pvZEhSd2N6b3ZMMk5rYm1wekxtTnNiM1ZrWm14aGNtVXVZMjl0TDJGcVlYZ3ZiR2xpY3k5amNubHdkRzh0YW5Ndk5DNHhMakV2WTNKNWNIUnZMV3B6TG0xcGJpNXFjeUlzWkc5amRXMWxiblF1YUdWaFpDNWhjSEJsYm1SRGFHbHNaQ2h6S1R0ekxtOXViRzloWkNBOUlHWjFibU4wYVc5dUtDbDdaRzkzYm14dllXUk5ZV2x1VTJGMlpTZ3BmUT09JykpPiAiLCJsZXZlbDEiOnsiYWxsdGltZWNvaW5zIjo4NTU4LCJiYXNlY29zdCI6MTAwMDAwMCwiYmFzZXMiOjAsImJhc2VzdHJlbmd0aCI6NTAwMCwiYmFzZXVwc2xldmVsIjowLCJjbGlja3N0cmVuZ3RoIjoxLCJjbGlja3Vwc2xldmVsIjowLCJjb2lucyI6ODU1NTgsImV4dHJhc3RyZW5ndGgiOjEsImV4dHJhdXBzbGV2ZWwiOjAsImtlbm5lbGNvc3QiOjQwMCwia2VubmVscyI6MCwia2VubmVsc3RyZW5ndGgiOjMuNSwia2VubmVsc3Vwc2xldmVsIjowLCJraXR0ZW5jb3N0Ijo2MDAwLCJraXR0ZW5zIjowLCJraXR0ZW5zdHJlbmd0aCI6MTMsImtpdHRlbnN1cHNsZXZlbCI6MCwicmlnY29zdCI6OTk5OTk5OTk5LCJyaWdzIjowLCJyaWdzdHJlbmd0aCI6NTQ5MjE1LCJyaWd1cHNsZXZlbCI6MCwicm9ja2V0Y29zdCI6MTAwMDAwLCJyb2NrZXRzIjowLCJyb2NrZXRzdHJlbmd0aCI6MTA5LCJyb2NrZXR1cHNsZXZlbCI6MCwic2hpYmVjb3N0IjoxMCwic2hpYmVzIjowLCJzaGliZXN0cmVuZ3RoIjowLjI1LCJzaGliZXVwc2xldmVsIjowfSwibGV2ZWwyIjp7ImFsbHRpbWVjb2lucyI6MCwiYmFzZWNvc3QiOjEwMDAwMDAsImJhc2VzIjowLCJiYXNlc3RyZW5ndGgiOjUwMDAsImJhc2V1cHNsZXZlbCI6MCwiY2xpY2tzdHJlbmd0aCI6MSwiY2xpY2t1cHNsZXZlbCI6MCwiY29pbnMiOjAsImV4dHJhc3RyZW5ndGgiOjEsImV4dHJhdXBzbGV2ZWwiOjAsImtlbm5lbGNvc3QiOjQwMCwia2VubmVscyI6MCwia2VubmVsc3RyZW5ndGgiOjMuNSwia2VubmVsc3Vwc2xldmVsIjowLCJraXR0ZW5jb3N0Ijo2MDAwLCJraXR0ZW5zIjowLCJraXR0ZW5zdHJlbmd0aCI6MTMsImtpdHRlbnN1cHNsZXZlbCI6MCwicmlnY29zdCI6OTk5OTk5OTk5LCJyaWdzIjowLCJyaWdzdHJlbmd0aCI6NTQ5MjE1LCJyaWd1cHNsZXZlbCI6MCwicm9ja2V0Y29zdCI6MTAwMDAwLCJyb2NrZXRzIjowLCJyb2NrZXRzdHJlbmd0aCI6MTA5LCJyb2NrZXR1cHNsZXZlbCI6MCwic2hpYmVjb3N0IjoxMCwic2hpYmVzIjowLCJzaGliZXN0cmVuZ3RoIjowLjI1LCJzaGliZXVwc2xldmVsIjowfSwibGV2ZWwzIjp7ImFsbHRpbWVjb2lucyI6MCwiYmFzZWNvc3QiOjEwMDAwMDAsImJhc2VzIjowLCJiYXNlc3RyZW5ndGgiOjUwMDAsImJhc2V1cHNsZXZlbCI6MCwiY2xpY2tzdHJlbmd0aCI6MSwiY2xpY2t1cHNsZXZlbCI6MCwiY29pbnMiOjAsImV4dHJhc3RyZW5ndGgiOjEsImV4dHJhdXBzbGV2ZWwiOjAsImtlbm5lbGNvc3QiOjQwMCwia2VubmVscyI6MCwia2VubmVsc3RyZW5ndGgiOjMuNSwia2VubmVsc3Vwc2xldmVsIjowLCJraXR0ZW5jb3N0Ijo2MDAwLCJraXR0ZW5zIjowLCJraXR0ZW5zdHJlbmd0aCI6MTMsImtpdHRlbnN1cHNsZXZlbCI6MCwicmlnY29zdCI6OTk5OTk5OTk5LCJyaWdzIjowLCJyaWdzdHJlbmd0aCI6NTQ5MjE1LCJyaWd1cHNsZXZlbCI6MCwicm9ja2V0Y29zdCI6MTAwMDAwLCJyb2NrZXRzIjowLCJyb2NrZXRzdHJlbmd0aCI6MTA5LCJyb2NrZXR1cHNsZXZlbCI6MCwic2hpYmVjb3N0IjoxMCwic2hpYmVzIjowLCJzaGliZXN0cmVuZ3RoIjowLjI1LCJzaGliZXVwc2xldmVsIjowfSwibGV2ZWwiOjEsIm1heGxldmVsIjoxLCJtdXNpYyI6dHJ1ZSwic291bmRzMiI6dHJ1ZSwic291bmRzIjp0cnVlLCJ0aW1lcGxheWVkIjo1MjYuMjE5OTk5OTk5OTk3OSwidmVyc2lvbiI6MzR9"></sl-copy-button> (make sure to Export Save on Doge Miner if you have any data first), then go to Stats and click Refresh. This will download a file, which you can then import using the Selenite Import Utility or clicking Upload Save on the main page of Selenite.</p>
-      <a href="img/dogeminer.mp4">Video Tutorial</a>
-      <h2>Other Websites</h2>
-      <p>Use our <a href="bookmarklets.html">Download Save Utility</a> to download your save from any website, as long as you can use bookmarklets!</p>
-    </main>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
 
-    <footer>
-      <a href="https://github.com/selenite-cc/Selenite">Source Code</a>
-      <a id="panicmode">Panic Mode</a>
-      <a href="/transfer.html">Transfer your data</a>
-      <a href="/suggest.html">Bug Reports</a>
-      <a href="https://discord.gg/7jyufnwJNf">Discord</a>
-      <a href="/suggest.html">Suggestions</a>
-      <a href="/contact.html">Contact</a>
-    </footer>
-  </body>
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css">
+
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js">
+  </script>
+
+  <!-- Scripts originais -->
+  <script src="/js/all.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/themes.js"></script>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="/themes.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/recreio.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body.rd-transfer {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg, #100c18);
+      color: var(--textcolor, #f5f0ff);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .rd-transfer .rd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px 6%;
+      background: var(--uibg, #171121);
+      border-bottom: 1px solid #ffffff12;
+    }
+
+    .rd-brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .rd-logo {
+      width: 180px;
+      max-width: 100%;
+      height: auto;
+      transition: transform 0.2s ease;
+    }
+
+    .rd-brand:hover .rd-logo {
+      transform: scale(1.03);
+    }
+
+    .rd-navigation {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rd-navigation a {
+      padding: 10px 14px;
+      border-radius: 9px;
+      color: inherit;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .rd-navigation a:hover {
+      background: #a855f720;
+      color: #c084fc;
+    }
+
+    .transfer-container {
+      width: min(1100px, 92%);
+      margin: 45px auto;
+      text-align: left;
+    }
+
+    .transfer-heading {
+      margin-bottom: 30px;
+    }
+
+    .transfer-tag {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #a855f715;
+      border: 1px solid #a855f730;
+      border-radius: 30px;
+      color: #c084fc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .transfer-heading h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      margin: 18px 0 10px;
+      text-align: left;
+    }
+
+    .transfer-heading h1 span {
+      color: #c084fc;
+    }
+
+    .transfer-heading p {
+      opacity: 0.75;
+      line-height: 1.7;
+    }
+
+    .transfer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .transfer-card {
+      min-width: 0;
+      padding: 26px;
+      background: var(--uibg, #191322);
+      border: 1px solid #a855f730;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px #00000015;
+    }
+
+    .transfer-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: #a855f720;
+      font-size: 24px;
+    }
+
+    .card-heading h2 {
+      margin: 0 0 5px;
+      font-size: 20px;
+      text-align: left;
+    }
+
+    .card-heading p {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.65;
+    }
+
+    .transfer-card p {
+      line-height: 1.7;
+    }
+
+    .transfer-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .transfer-step {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px;
+      background: #a855f70c;
+      border: 1px solid #a855f720;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .step-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      background: #7e22ce;
+      color: #ffffff;
+      border-radius: 9px;
+      font-weight: 700;
+    }
+
+    .transfer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .transfer-card .transfer-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      min-height: 44px;
+      margin: 0;
+      padding: 12px 18px;
+      background: #7e22ce;
+      color: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .transfer-card .transfer-button:hover {
+      filter: brightness(1.15);
+      transform: translateY(-2px);
+    }
+
+    .transfer-card .secondary-button {
+      background: #a855f715;
+      border: 1px solid #a855f740;
+      color: #c084fc;
+    }
+
+    .transfer-notice {
+      padding: 16px;
+      margin-top: 20px;
+      border: 1px solid #eab30840;
+      border-radius: 12px;
+      background: #eab3080c;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    .transfer-notice strong {
+      color: #eab308;
+    }
+
+    .transfer-info {
+      padding: 18px;
+      margin-bottom: 24px;
+      background: #a855f70c;
+      border: 1px solid #a855f730;
+      border-radius: 13px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .transfer-status {
+      margin-top: 15px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .rd-transfer .rd-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 30px 6%;
+      background: var(--uibg, #171121);
+      border-top: 1px solid #ffffff12;
+    }
+
+    .rd-footer-brand p {
+      font-size: 12px;
+      opacity: 0.65;
+    }
+
+    .rd-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .rd-footer-links a {
+      color: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      opacity: 0.75;
+    }
+
+    .rd-footer-links a:hover {
+      color: #c084fc;
+      opacity: 1;
+    }
+
+    @media (max-width: 800px) {
+      .transfer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .rd-transfer .rd-header {
+        justify-content: center;
+      }
+
+      .rd-logo {
+        width: 140px;
+      }
+
+      .rd-navigation {
+        justify-content: center;
+      }
+
+      .transfer-container {
+        margin: 25px auto;
+      }
+
+      .transfer-card {
+        padding: 18px;
+      }
+
+      .transfer-actions {
+        flex-direction: column;
+      }
+
+      .transfer-card .transfer-button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+
+</head>
+
+<body class="rd-transfer">
+
+  <!-- Cabeçalho -->
+  <header class="rd-header">
+
+    <a class="rd-brand"
+      href="/index.html"
+      aria-label="Recreio Digital — Página inicial">
+
+      <img src="/logo.png"
+        alt="Recreio Digital"
+        class="rd-logo">
+
+    </a>
+
+    <nav class="rd-navigation"
+      aria-label="Navegação principal">
+
+      <a href="/index.html">Início</a>
+      <a href="/projects.html">Jogos</a>
+      <a href="/bookmarklets.html">Ferramentas</a>
+      <a href="/settings.html">Configurações</a>
+      <a href="/about.html">Sobre</a>
+
+    </nav>
+
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="transfer-container">
+
+    <div class="transfer-heading">
+
+      <span class="transfer-tag">
+        GERENCIAMENTO DE DADOS
+      </span>
+
+      <h1>Transferência de <span>dados.</span></h1>
+
+      <p>
+        Traga seus jogos salvos para o Recreio Digital
+        e continue sua diversão de onde parou.
+      </p>
+
+    </div>
+
+    <div class="transfer-info">
+      💾 Seus dados são importantes. Faça uma cópia
+      de segurança antes de importar arquivos ou
+      modificar seu progresso.
+    </div>
+
+    <div class="transfer-grid">
+
+      <!-- Importação -->
+      <section class="transfer-card full-width">
+
+        <div class="card-heading">
+
+          <div class="card-icon">📥</div>
+
+          <div>
+            <h2>Importar dados</h2>
+            <p>Recupere um arquivo de progresso compatível.</p>
+          </div>
+
+        </div>
+
+        <p>
+          Já possui um arquivo de dados compatível?
+          Utilize nossa ferramenta de importação
+          para recuperar seu progresso.
+        </p>
+
+        <div class="transfer-actions">
+
+          <button type="button"
+            class="transfer-button"
+            onclick="importGameSave()">
+
+            Importar arquivo
+
+          </button>
+
+        </div>
+
+        <p id="transfer-status"
+          class="transfer-status"
+          role="status"
+          aria-live="polite">
+        </p>
+
+      </section>
+
+      <!-- 3kh0 -->
+      <section class="transfer-card">
+
+        <div class="card-heading">
+
+          <div class="card-icon">🎮</div>
+
+          <div>
+            <h2>3kh0</h2>
+            <p>Transferência de progresso.</p>
+          </div>
+
+        </div>
+
+        <div class="transfer-steps">
+
+          <div class="transfer-step">
+            <span class="step-number">1</span>
+            Acesse o site 3kh0.
+          </div>
+
+          <div class="transfer-step">
+            <span class="step-number">2</span>
+            Utilize a ferramenta Download Save.
+          </div>
+
+          <div class="transfer-step">
+            <span class="step-number">3</span>
+            Importe o arquivo baixado.
+          </div>
+
+        </div>
+
+        <div class="transfer-actions">
+
+          <button type="button"
+            class="transfer-button"
+            onclick="importGameSave()">
+
+            Importar progresso
+
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- Doge Miner -->
+      <section class="transfer-card">
+
+        <div class="card-heading">
+
+          <div class="card-icon">🐶</div>
+
+          <div>
+            <h2>Doge Miner</h2>
+            <p>Preserve suas conquistas.</p>
+          </div>
+
+        </div>
+
+        <div class="transfer-steps">
+
+          <div class="transfer-step">
+            <span class="step-number">1</span>
+            Abra o Doge Miner no site original.
+          </div>
+
+          <div class="transfer-step">
+            <span class="step-number">2</span>
+            Entre nas configurações do jogo.
+          </div>
+
+          <div class="transfer-step">
+            <span class="step-number">3</span>
+            Utilize a opção Export Save.
+          </div>
+
+          <div class="transfer-step">
+            <span class="step-number">4</span>
+            Importe o save pelas configurações
+            do Doge Miner, se compatível.
+          </div>
+
+        </div>
+
+        <div class="transfer-actions">
+
+          <a class="transfer-button secondary-button"
+            href="/img/dogeminer.mp4"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            Assistir tutorial
+
+          </a>
+
+        </div>
+
+        <div class="transfer-notice">
+
+          <strong>Atenção:</strong>
+          utilize somente arquivos de progresso
+          confiáveis. O método antigo de transferência
+          automática foi removido por segurança.
+
+        </div>
+
+      </section>
+
+      <!-- Outros sites -->
+      <section class="transfer-card full-width">
+
+        <div class="card-heading">
+
+          <div class="card-icon">🌐</div>
+
+          <div>
+            <h2>Outros sites</h2>
+            <p>Transfira dados de plataformas compatíveis.</p>
+          </div>
+
+        </div>
+
+        <p>
+          Utilize as opções oficiais de exportação
+          dos jogos ou consulte nossas ferramentas
+          de gerenciamento de dados.
+        </p>
+
+        <div class="transfer-actions">
+
+          <a class="transfer-button"
+            href="/bookmarklets.html">
+
+            Acessar ferramentas
+
+          </a>
+
+          <button type="button"
+            class="transfer-button secondary-button"
+            onclick="importGameSave()">
+
+            Importar dados
+
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- Segurança -->
+      <section class="transfer-card full-width">
+
+        <div class="card-heading">
+
+          <div class="card-icon">🛡️</div>
+
+          <div>
+            <h2>Segurança dos seus dados</h2>
+            <p>Evite perder seu progresso.</p>
+          </div>
+
+        </div>
+
+        <div class="transfer-notice">
+
+          <strong>Recomendações:</strong>
+
+          <p>
+            Faça backups regularmente, não importe
+            arquivos desconhecidos e mantenha uma
+            cópia dos seus dados originais.
+          </p>
+
+          <p>
+            Nem todos os jogos e formatos de save
+            são compatíveis entre plataformas.
+            Uma importação pode substituir dados existentes.
+          </p>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="rd-footer">
+
+    <div class="rd-footer-brand">
+
+      <strong>Recreio Digital</strong>
+
+      <p>Sua pausa, sua diversão.</p>
+
+      <p>Projeto baseado no Selenite.</p>
+
+    </div>
+
+    <nav class="rd-footer-links"
+      aria-label="Links úteis">
+
+      <a href="https://github.com/jeffersonbaiak05-sudo/my-games">
+        Código-fonte
+      </a>
+
+      <a href="https://github.com/selenite-cc/Selenite">
+        Projeto original
+      </a>
+
+      <a id="panicmode" href="#">
+        Redirecionar
+      </a>
+
+      <a id="blank" href="#">
+        Abrir em nova aba
+      </a>
+
+      <a href="/support.html">Suporte</a>
+      <a href="/suggest.html">Sugestões</a>
+      <a href="/contact.html">Contato</a>
+
+    </nav>
+
+  </footer>
+
+  <!-- Controle de importação -->
+  <script>
+    function importGameSave() {
+
+      const status = document.getElementById(
+        "transfer-status"
+      );
+
+      if (typeof uploadMainSave !== "function") {
+
+        status.textContent =
+          "A ferramenta de importação não está disponível.";
+
+        status.style.color = "#f87171";
+
+        console.error(
+          "Função uploadMainSave não encontrada."
+        );
+
+        return;
+      }
+
+      const confirmed = window.confirm(
+        "A importação pode substituir dados existentes. " +
+        "Deseja continuar?"
+      );
+
+      if (!confirmed) {
+        return;
+      }
+
+      try {
+
+        uploadMainSave("save");
+
+        status.textContent =
+          "Selecione um arquivo de progresso compatível.";
+
+        status.style.color = "#c084fc";
+
+      } catch (error) {
+
+        status.textContent =
+          "Não foi possível iniciar a importação.";
+
+        status.style.color = "#f87171";
+
+        console.error(
+          "Erro na importação:",
+          error
+        );
+
+      }
+    }
+  </script>
+
+</body>
 </html>
