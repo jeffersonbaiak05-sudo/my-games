@@ -1,103 +1,1365 @@
+
 <!DOCTYPE html>
-<html class="sl-theme-dark" lang="en">
-	<head>
-		<!-- initialize theme vars
-    https://coolors.co/10002b-240046-3c096c-5a189a-7b2cbf-9d4edd-c77dff-e0aaff -->
+<html class="sl-theme-dark" lang="pt-BR">
 
-		<!-- initialize externals -->
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
-		<script src=" https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js "></script>
+<head>
 
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css" />
-		<script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js"></script>
+  <meta charset="UTF-8">
 
-		<!-- initialize my stuff -->
-		<script src="/js/all.js"></script>
-		<script src="/js/main.js"></script>
-		<script src="/js/themes.js"></script>
-		<link rel="stylesheet" href="/themes.css" />
-		<link rel="stylesheet" href="/style.css" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
 
-		<!-- seo + other things -->
-		<title>Contact | Selenite</title>
-		<link rel="icon" href="/favicon.ico" />
+  <meta name="theme-color" content="#100c18">
 
-		<meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description"
+    content="Conheça o Recreio Digital, sua história, desenvolvedores, tecnologias e colaboradores.">
 
-		<!-- toastify -->
-		<script></script>
-	</head>
+  <title>Sobre | Recreio Digital</title>
 
-	<body id="noscroll">
-		<header>
-			<a href="/index.html">Home</a>
-			<a href="/bookmarklets.html">Bookmarklets</a>
-			<a href="/projects.html">Games</a>
-			<a href="/settings.html">Settings</a>
-			<a href="/support.html">Support</a>
-			<a id="blank" href="#">Open Blank</a>
-			<a href="/about.html">About</a>
-		</header>
-		<main id="main" class="noscroll">
-			<h1>About Selenite</h1>
-			<p style="padding-left: 100px; padding-right: 100px; padding-bottom: 20px">Selenite is a unblocked games website with over 200 games, with a simple tab cloak. Selenite was started as a small project started on Padlet, shared between friends. After ~1 month, we transferred to a custom made website. After a few rebrandings and redesigns, we've ended up at the Selenite you know and love (unless you work at a school).</p>
+  <!-- Google AdSense -->
 
-			<h2>Credits</h2>
-			<p><a href="https://jquery.com/">jQuery</a>: a lot of the more technical stuff.</p>
-			<p><a href="https://github.com/js-cookie/js-cookie/">js-cookie</a>: working with cookies.</p>
-			<p><a href="https://shoelace.style">Shoelace</a>: a lot of smaller styling, such as the safe mode alert</p>
-			<p><a href="https://3kh0.net">3kh0</a>: a lot of games, the download/upload save feature, and the main inspiration</p>
-			<p><a href="/backgrounds.html">View Background Credits</a></p>
+  <script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3608320173533997"
+    crossorigin="anonymous">
+  </script>
 
-			<h2>Developers</h2>
-			<div class="samerow">
-				<a href="https://github.com/skysthelimitt"
-					><sl-avatar image="/img/pfps/sky.webp" label="skysthelimitt"></sl-avatar>
-					<p>Sky</p></a
-				>
-				<a href="https://github.com/a456pur"
-					><sl-avatar image="/img/pfps/astra.webp" label="a456pur"></sl-avatar>
-					<p>a456pur</p></a
-				>
-			</div>
+  <!-- Identidade visual -->
 
-			<h2>Supporters</h2>
-			<div class="samerow">
-				<a class="avatar" href="https://discord.com/users/731338278082445376"
-					><sl-avatar image="/img/pfps/caidn.webp" label="Caidn"></sl-avatar>
-					<p>Caidn</p></a
-				>
-				<a class="avatar" href="https://discord.com/users/704499571400638554"
-					><sl-avatar image="/img/pfps/buttsfart.webp" label="Buttsfart"></sl-avatar>
-					<p>Buttsfart</p></a
-				>
-				<a class="avatar" href="https://discord.com/users/778709612621987850"
-					><sl-avatar image="/img/pfps/ayo.webp" label="ayo"></sl-avatar>
-					<p>ayo</p></a
-				>
-				<a class="avatar" href="https://discord.com/users/510677660775743500"
-					><sl-avatar image="/img/pfps/astra.webp" label="ayo"></sl-avatar>
-					<p>a456pur</p></a
-				>
-				<a class="avatar" href="https://discord.com/users/724793658011811862"
-					><sl-avatar image="/img/pfps/dire.webp" label="direflaws"></sl-avatar>
-					<p>DireFlaws</p></a
-				>
-				<a class="avatar" href="https://discord.com/users/1068293020534964306"
-				><sl-avatar image="/img/pfps/awesome.webp" label="awesome"></sl-avatar>
-				<p>Awesome-XV</p></a
-				>
-			</div>
-		</main>
+  <link rel="icon" type="image/png" href="/favicon.png">
 
-		<footer class="noscroll">
-			<a href="https://github.com/selenite-cc/Selenite">Source Code</a>
-			<a id="panicmode">Panic Mode</a>
-			<a href="/transfer.html">Transfer</a>
-			<a href="/suggest.html">Bug Reports</a>
-			<a href="https://discord.gg/7jyufnwJNf">Discord</a>
-			<a href="/suggest.html">Suggestions</a>
-			<a href="/contact.html">Contact</a>
-		</footer>
-	</body>
+  <link rel="apple-touch-icon" href="/favicon.png">
+
+  <!-- Dependências -->
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+
+  <script
+    src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js">
+  </script>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js">
+  </script>
+
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css">
+
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js">
+  </script>
+
+  <!-- Scripts originais -->
+
+  <script src="/js/all.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/themes.js"></script>
+
+  <!-- Estilos -->
+
+  <link rel="stylesheet" href="/themes.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/recreio.css">
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body.rd-about {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #100c18;
+      color: #f5f0ff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* Cabeçalho */
+
+    .rd-about .rd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px 6%;
+      background: #171121;
+      border-bottom: 1px solid #ffffff12;
+    }
+
+    .rd-brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .rd-logo {
+      display: block;
+      width: 180px;
+      max-width: 100%;
+      height: auto;
+      transition: transform 0.2s ease;
+    }
+
+    .rd-brand:hover .rd-logo {
+      transform: scale(1.03);
+    }
+
+    .rd-navigation {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rd-navigation a {
+      padding: 10px 14px;
+      border-radius: 9px;
+      color: #e9dff5;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .rd-navigation a:hover,
+    .rd-navigation .rd-active {
+      background: #a855f720;
+      color: #c084fc;
+    }
+
+    /* Conteúdo principal */
+
+    .rd-about .about-container {
+      flex: 1;
+      width: min(1100px, 92%);
+      margin: 45px auto;
+      text-align: center;
+    }
+
+    /* Apresentação */
+
+    .about-hero {
+      padding: 35px 15px 45px;
+    }
+
+    .about-symbol {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 25px;
+      border: 1px solid #a855f740;
+      border-radius: 50%;
+      background: #a855f720;
+      font-size: 42px;
+      box-shadow: 0 0 35px #a855f720;
+    }
+
+    .about-tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 30px;
+      border: 1px solid #a855f730;
+      background: #a855f715;
+      color: #c084fc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .about-hero h1 {
+      margin: 20px 0 15px;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .about-hero h1 span {
+      color: #c084fc;
+    }
+
+    .about-hero p {
+      max-width: 750px;
+      margin: 0 auto;
+      color: #bdb0ce;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    /* Características */
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .feature-card {
+      padding: 25px 15px;
+      background: #191322;
+      border: 1px solid #a855f730;
+      border-radius: 16px;
+      transition: transform 0.2s ease,
+                  border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: #a855f780;
+    }
+
+    .feature-icon {
+      margin-bottom: 12px;
+      font-size: 32px;
+    }
+
+    .feature-card h2 {
+      margin: 8px 0;
+      font-size: 19px;
+    }
+
+    .feature-card p {
+      margin: 8px 0;
+      color: #bdb0ce;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* Seções */
+
+    .about-section {
+      margin: 35px 0;
+      padding: 30px;
+      background: #191322;
+      border: 1px solid #a855f730;
+      border-radius: 18px;
+      text-align: left;
+    }
+
+    .about-section > h2 {
+      margin: 0 0 20px;
+      color: #f5f0ff;
+      font-size: 25px;
+      text-align: left;
+    }
+
+    .about-section > p {
+      margin: 12px 0;
+      color: #bdb0ce;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    /* Desenvolvedor principal */
+
+    .developer-main {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 24px;
+      background: #100c18;
+      border: 1px solid #a855f740;
+      border-radius: 15px;
+    }
+
+    .developer-avatar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 90px;
+      height: 90px;
+      background: #a855f720;
+      border: 2px solid #a855f760;
+      border-radius: 50%;
+      color: #c084fc;
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .developer-info {
+      min-width: 0;
+    }
+
+    .developer-info h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      overflow-wrap: anywhere;
+    }
+
+    .developer-role {
+      display: inline-block;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+      background: #a855f720;
+      border-radius: 6px;
+      color: #c084fc;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .developer-info p {
+      margin: 10px 0;
+      color: #bdb0ce;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .developer-info a {
+      display: inline-block;
+      margin-top: 5px;
+      color: #c084fc;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .developer-info a:hover {
+      text-decoration: underline;
+    }
+
+    /* Tecnologias */
+
+    .technology-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      margin-top: 22px;
+    }
+
+    .technology-card {
+      display: block;
+      padding: 20px;
+      background: #100c18;
+      border: 1px solid #a855f730;
+      border-radius: 12px;
+      color: #f5f0ff;
+      text-decoration: none;
+      transition: border-color 0.2s ease,
+                  transform 0.2s ease;
+    }
+
+    .technology-card:hover {
+      border-color: #c084fc;
+      transform: translateY(-2px);
+    }
+
+    .technology-card h3 {
+      margin: 0 0 10px;
+      color: #c084fc;
+      font-size: 18px;
+    }
+
+    .technology-card p {
+      margin: 0;
+      color: #bdb0ce;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* Créditos originais */
+
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(125px, 1fr)
+      );
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .person-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 10px;
+      background: #100c18;
+      border: 1px solid #a855f730;
+      border-radius: 12px;
+      color: #f5f0ff;
+      text-decoration: none;
+      text-align: center;
+      transition: border-color 0.2s ease,
+                  transform 0.2s ease;
+    }
+
+    .person-card:hover {
+      border-color: #c084fc;
+      transform: translateY(-3px);
+    }
+
+    .person-card sl-avatar {
+      --size: 65px;
+    }
+
+    .person-card sl-avatar::part(base) {
+      border: 2px solid #a855f760;
+      background: #30203f;
+      color: #c084fc;
+    }
+
+    .person-card strong {
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .person-card small {
+      color: #bdb0ce;
+      font-size: 11px;
+    }
+
+    /* Apoiadores */
+
+    .supporters-empty {
+      padding: 30px 15px;
+      margin-top: 20px;
+      background: #100c18;
+      border: 1px dashed #a855f750;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .supporters-empty span {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 36px;
+    }
+
+    .supporters-empty h3 {
+      margin: 8px 0;
+      font-size: 20px;
+    }
+
+    .supporters-empty p {
+      margin: 10px 0;
+      color: #bdb0ce;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* Botões */
+
+    .rd-about .about-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 13px 22px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      background: #7e22ce;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: filter 0.2s ease;
+    }
+
+    .rd-about .about-button:hover {
+      filter: brightness(1.2);
+    }
+
+    .rd-about .about-button.secondary {
+      background: #30203f;
+      border: 1px solid #a855f740;
+      color: #e9d5ff;
+    }
+
+    /* Aviso de créditos */
+
+    .credits-note {
+      margin-top: 22px;
+      padding: 16px;
+      background: #a855f710;
+      border: 1px solid #a855f730;
+      border-radius: 10px;
+      color: #bdb0ce;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .credits-note a {
+      color: #c084fc;
+    }
+
+    /* Apoio ao projeto */
+
+    .about-support {
+      margin: 35px 0;
+      padding: 40px 20px;
+      background: linear-gradient(
+        135deg,
+        #21142f,
+        #191322
+      );
+      border: 1px solid #a855f750;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .about-support-icon {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    .about-support h2 {
+      margin: 12px 0;
+      font-size: clamp(24px, 4vw, 32px);
+    }
+
+    .about-support p {
+      max-width: 600px;
+      margin: 15px auto;
+      color: #bdb0ce;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .about-support-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    /* Rodapé */
+
+    .rd-about .rd-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 25px;
+      padding: 30px 6%;
+      background: #171121;
+      border-top: 1px solid #ffffff12;
+    }
+
+    .rd-footer-brand strong {
+      font-size: 16px;
+    }
+
+    .rd-footer-brand p {
+      margin: 7px 0;
+      color: #bdb0ce;
+      font-size: 12px;
+    }
+
+    .rd-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .rd-footer-links a {
+      color: #bdb0ce;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .rd-footer-links a:hover {
+      color: #c084fc;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #c084fc;
+      outline-offset: 3px;
+    }
+
+    /* Responsividade */
+
+    @media (max-width: 650px) {
+
+      .rd-about .rd-header {
+        justify-content: center;
+      }
+
+      .rd-logo {
+        width: 140px;
+      }
+
+      .rd-navigation {
+        justify-content: center;
+      }
+
+      .rd-about .about-container {
+        margin: 25px auto;
+      }
+
+      .about-hero {
+        padding: 20px 5px 30px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .technology-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-section {
+        padding: 20px;
+      }
+
+      .developer-main {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .people-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .rd-about .rd-footer {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .rd-footer-links {
+        justify-content: center;
+      }
+
+      .about-support-buttons {
+        flex-direction: column;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body class="rd-about">
+
+  <!-- Cabeçalho -->
+
+  <header class="rd-header">
+
+    <a class="rd-brand"
+      href="/index.html"
+      aria-label="Recreio Digital — Página inicial">
+
+      <img
+        src="/logo.png"
+        alt="Recreio Digital"
+        class="rd-logo">
+
+    </a>
+
+    <nav class="rd-navigation"
+      aria-label="Navegação principal">
+
+      <a href="/index.html">Início</a>
+
+      <a href="/projects.html">Jogos</a>
+
+      <a href="/bookmarklets.html">Ferramentas</a>
+
+      <a href="/settings.html">Configurações</a>
+
+      <a href="/support.html">Apoie</a>
+
+      <a class="rd-active"
+        href="/about.html"
+        aria-current="page">
+
+        Sobre
+
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- Conteúdo principal -->
+
+  <main id="main" class="about-container">
+
+    <!-- Apresentação -->
+
+    <section class="about-hero">
+
+      <div class="about-symbol">🎮</div>
+
+      <span class="about-tag">
+        CONHEÇA NOSSA HISTÓRIA
+      </span>
+
+      <h1>
+        Sobre o Recreio <span>Digital.</span>
+      </h1>
+
+      <p>
+        Uma plataforma de entretenimento criada
+        para proporcionar diversão, simplicidade
+        e acessibilidade. Explore nossa biblioteca
+        de jogos e aproveite seus momentos livres
+        diretamente pelo navegador.
+      </p>
+
+    </section>
+
+    <!-- Características -->
+
+    <section class="feature-grid"
+      aria-label="Características do projeto">
+
+      <article class="feature-card">
+
+        <div class="feature-icon">🎮</div>
+
+        <h2>Biblioteca de jogos</h2>
+
+        <p>
+          Diversos jogos disponíveis
+          diretamente no navegador.
+        </p>
+
+      </article>
+
+      <article class="feature-card">
+
+        <div class="feature-icon">💜</div>
+
+        <h2>Acesso gratuito</h2>
+
+        <p>
+          Nenhum pagamento obrigatório
+          para acessar os jogos.
+        </p>
+
+      </article>
+
+      <article class="feature-card">
+
+        <div class="feature-icon">💻</div>
+
+        <h2>Código aberto</h2>
+
+        <p>
+          Desenvolvimento público
+          e melhorias contínuas.
+        </p>
+
+      </article>
+
+    </section>
+
+    <!-- História -->
+
+    <section class="about-section">
+
+      <h2>📖 Nossa história</h2>
+
+      <p>
+        O Recreio Digital nasceu como uma
+        adaptação independente do Selenite,
+        um projeto de jogos para navegador.
+      </p>
+
+      <p>
+        A proposta do Recreio Digital é oferecer
+        uma experiência renovada, com identidade
+        visual própria, interface em português,
+        melhorias de navegação e novas
+        funcionalidades.
+      </p>
+
+      <p>
+        Nosso objetivo é continuar evoluindo
+        a plataforma, expandindo sua biblioteca
+        e proporcionando uma experiência
+        agradável para os visitantes.
+      </p>
+
+      <p>
+        O projeto preserva os créditos aos
+        desenvolvedores e colaboradores que
+        contribuíram para sua base original.
+      </p>
+
+    </section>
+
+    <!-- Desenvolvedor responsável -->
+
+    <section class="about-section">
+
+      <h2>👨‍💻 Desenvolvimento</h2>
+
+      <article class="developer-main">
+
+        <div class="developer-avatar"
+          aria-hidden="true">
+
+          JB
+
+        </div>
+
+        <div class="developer-info">
+
+          <h3>
+            Jefferson Miguel Baiak de Oliveira
+          </h3>
+
+          <span class="developer-role">
+            Responsável pelo Recreio Digital
+          </span>
+
+          <p>
+            Responsável pela adaptação,
+            desenvolvimento, identidade visual,
+            implementação de funcionalidades
+            e manutenção do Recreio Digital.
+          </p>
+
+          <a
+            href="https://github.com/jeffersonbaiak05-sudo"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            Ver perfil no GitHub ↗
+
+          </a>
+
+        </div>
+
+      </article>
+
+    </section>
+
+    <!-- Tecnologias -->
+
+    <section class="about-section">
+
+      <h2>🛠️ Tecnologias e créditos</h2>
+
+      <p>
+        O Recreio Digital utiliza projetos,
+        bibliotecas e ferramentas que ajudam
+        a construir sua experiência.
+      </p>
+
+      <div class="technology-grid">
+
+        <a class="technology-card"
+          href="https://github.com/selenite-cc/Selenite"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <h3>🌙 Selenite</h3>
+
+          <p>
+            Projeto original utilizado como
+            base para o Recreio Digital.
+          </p>
+
+        </a>
+
+        <a class="technology-card"
+          href="https://jquery.com/"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <h3>jQuery</h3>
+
+          <p>
+            Manipulação de elementos,
+            carregamento de conteúdo
+            e funcionalidades JavaScript.
+          </p>
+
+        </a>
+
+        <a class="technology-card"
+          href="https://github.com/js-cookie/js-cookie/"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <h3>js-cookie</h3>
+
+          <p>
+            Gerenciamento de cookies
+            e preferências dos usuários.
+          </p>
+
+        </a>
+
+        <a class="technology-card"
+          href="https://shoelace.style"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <h3>Shoelace</h3>
+
+          <p>
+            Componentes de interface,
+            janelas, avatares e controles.
+          </p>
+
+        </a>
+
+        <a class="technology-card"
+          href="https://3kh0.net"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <h3>3kh0</h3>
+
+          <p>
+            Contribuições à biblioteca de jogos,
+            transferência de dados e inspiração
+            para o projeto original.
+          </p>
+
+        </a>
+
+        <a class="technology-card"
+          href="https://github.com/davidshimjs/qrcodejs"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <h3>QRCode.js</h3>
+
+          <p>
+            Geração de QR Codes utilizados
+            no sistema de doações via Pix.
+          </p>
+
+        </a>
+
+        <a class="technology-card"
+          href="https://www.netlify.com/"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <h3>Netlify</h3>
+
+          <p>
+            Hospedagem e distribuição
+            do Recreio Digital.
+          </p>
+
+        </a>
+
+        <a class="technology-card"
+          href="https://github.com/"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <h3>GitHub</h3>
+
+          <p>
+            Controle de versões,
+            armazenamento do código-fonte
+            e desenvolvimento do projeto.
+          </p>
+
+        </a>
+
+      </div>
+
+      <a class="about-button secondary"
+        href="/backgrounds.html">
+
+        🎨 Ver créditos dos planos de fundo
+
+      </a>
+
+    </section>
+
+    <!-- Desenvolvedores originais -->
+
+    <section class="about-section">
+
+      <h2>🌙 Desenvolvedores do Selenite</h2>
+
+      <p>
+        Reconhecimento aos desenvolvedores
+        creditados pelo projeto original.
+      </p>
+
+      <div class="people-grid">
+
+        <a class="person-card"
+          href="https://github.com/skysthelimitt"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <sl-avatar
+            image="/img/pfps/sky.webp"
+            initials="SK"
+            label="Sky">
+          </sl-avatar>
+
+          <strong>Sky</strong>
+
+          <small>Desenvolvedor original</small>
+
+        </a>
+
+        <a class="person-card"
+          href="https://github.com/a456pur"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <sl-avatar
+            image="/img/pfps/astra.webp"
+            initials="AP"
+            label="a456pur">
+          </sl-avatar>
+
+          <strong>a456pur</strong>
+
+          <small>Desenvolvedor original</small>
+
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- Apoiadores originais -->
+
+    <section class="about-section">
+
+      <h2>⭐ Apoiadores do Selenite</h2>
+
+      <p>
+        Pessoas reconhecidas na página
+        de créditos do projeto original.
+      </p>
+
+      <div class="people-grid">
+
+        <a class="person-card"
+          href="https://discord.com/users/731338278082445376"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <sl-avatar
+            image="/img/pfps/caidn.webp"
+            initials="CA"
+            label="Caidn">
+          </sl-avatar>
+
+          <strong>Caidn</strong>
+
+        </a>
+
+        <a class="person-card"
+          href="https://discord.com/users/704499571400638554"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <sl-avatar
+            image="/img/pfps/buttsfart.webp"
+            initials="BF"
+            label="Buttsfart">
+          </sl-avatar>
+
+          <strong>Buttsfart</strong>
+
+        </a>
+
+        <a class="person-card"
+          href="https://discord.com/users/778709612621987850"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <sl-avatar
+            image="/img/pfps/ayo.webp"
+            initials="AY"
+            label="ayo">
+          </sl-avatar>
+
+          <strong>ayo</strong>
+
+        </a>
+
+        <a class="person-card"
+          href="https://discord.com/users/510677660775743500"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <sl-avatar
+            image="/img/pfps/astra.webp"
+            initials="AP"
+            label="a456pur">
+          </sl-avatar>
+
+          <strong>a456pur</strong>
+
+        </a>
+
+        <a class="person-card"
+          href="https://discord.com/users/724793658011811862"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <sl-avatar
+            image="/img/pfps/dire.webp"
+            initials="DF"
+            label="DireFlaws">
+          </sl-avatar>
+
+          <strong>DireFlaws</strong>
+
+        </a>
+
+        <a class="person-card"
+          href="https://discord.com/users/1068293020534964306"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <sl-avatar
+            image="/img/pfps/awesome.webp"
+            initials="AX"
+            label="Awesome-XV">
+          </sl-avatar>
+
+          <strong>Awesome-XV</strong>
+
+        </a>
+
+      </div>
+
+      <div class="credits-note">
+
+        Os nomes acima pertencem aos créditos
+        originais do Selenite e não representam
+        necessariamente colaboradores ou
+        apoiadores financeiros do Recreio Digital.
+
+      </div>
+
+    </section>
+
+    <!-- Apoiadores do Recreio Digital -->
+
+    <section class="about-section">
+
+      <h2>💜 Apoiadores do Recreio Digital</h2>
+
+      <p>
+        Um espaço dedicado às pessoas que
+        contribuem voluntariamente para
+        o crescimento do nosso projeto.
+      </p>
+
+      <div class="supporters-empty">
+
+        <span>💜</span>
+
+        <h3>Faça parte da nossa comunidade!</h3>
+
+        <p>
+          Esta seção está reservada para
+          futuros apoiadores que autorizarem
+          a divulgação de seus nomes.
+        </p>
+
+        <a class="about-button"
+          href="/support.html">
+
+          Quero apoiar o projeto
+
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- Direitos e transparência -->
+
+    <section class="about-section">
+
+      <h2>🛡️ Direitos e transparência</h2>
+
+      <p>
+        O Recreio Digital é uma adaptação
+        independente baseada no Selenite.
+        Não representa uma versão oficial
+        do projeto original.
+      </p>
+
+      <p>
+        Os jogos, imagens, marcas e demais
+        conteúdos de terceiros pertencem
+        aos seus respectivos titulares.
+      </p>
+
+      <p>
+        Os créditos e avisos de licença
+        aplicáveis devem ser preservados.
+        A inclusão de créditos não substitui
+        as permissões necessárias para
+        distribuição de conteúdo.
+      </p>
+
+      <p>
+        Caso você seja titular de algum
+        conteúdo e tenha dúvidas sobre
+        sua disponibilização, entre em
+        contato conosco.
+      </p>
+
+      <a class="about-button secondary"
+        href="/contact.html">
+
+        Entrar em contato
+
+      </a>
+
+    </section>
+
+    <!-- Apoie o projeto -->
+
+    <section class="about-support">
+
+      <div class="about-support-icon">💜</div>
+
+      <h2>Faça parte dessa história</h2>
+
+      <p>
+        Gostou do Recreio Digital?
+        Você pode contribuir com sugestões,
+        compartilhando o site ou realizando
+        uma doação voluntária via Pix.
+      </p>
+
+      <div class="about-support-buttons">
+
+        <a class="about-button"
+          href="/support.html">
+
+          💜 Apoiar via Pix
+
+        </a>
+
+        <a class="about-button secondary"
+          href="https://github.com/jeffersonbaiak05-sudo/my-games"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          💻 Ver código-fonte
+
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+
+  <footer class="rd-footer">
+
+    <div class="rd-footer-brand">
+
+      <strong>Recreio Digital</strong>
+
+      <p>Sua pausa, sua diversão.</p>
+
+      <p>Projeto baseado no Selenite.</p>
+
+      <p>
+        © <span id="current-year">2026</span>
+        Recreio Digital.
+      </p>
+
+    </div>
+
+    <nav class="rd-footer-links"
+      aria-label="Links úteis">
+
+      <a
+        href="https://github.com/jeffersonbaiak05-sudo/my-games">
+
+        Código-fonte
+
+      </a>
+
+      <a
+        href="https://github.com/selenite-cc/Selenite">
+
+        Projeto original
+
+      </a>
+
+      <a href="/transfer.html">
+
+        Transferir dados
+
+      </a>
+
+      <a href="/support.html">
+
+        Apoie
+
+      </a>
+
+      <a href="/suggest.html">
+
+        Sugestões
+
+      </a>
+
+      <a href="/contact.html">
+
+        Contato
+
+      </a>
+
+    </nav>
+
+  </footer>
+
+  <!-- Ano automático -->
+
+  <script>
+
+    (() => {
+
+      "use strict";
+
+      const yearElement =
+        document.getElementById("current-year");
+
+      if (yearElement) {
+
+        yearElement.textContent =
+          new Date().getFullYear();
+
+      }
+
+    })();
+
+  </script>
+
+</body>
+
 </html>
