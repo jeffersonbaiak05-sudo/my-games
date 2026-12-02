@@ -1,143 +1,1019 @@
+
 <!DOCTYPE html>
-<html class="sl-theme-dark" lang="en">
-  <head>
-    <!-- initialize theme vars
-    https://coolors.co/10002b-240046-3c096c-5a189a-7b2cbf-9d4edd-c77dff-e0aaff -->
+<html class="sl-theme-dark" lang="pt-BR">
 
-    <!-- initialize externals -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
-    <script src=" https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js "></script>
-    
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css" />
-     <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js"></script>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100c18">
+  <meta name="description" content="Personalize sua experiência no Recreio Digital.">
 
+  <title>Configurações | Recreio Digital</title>
 
-    <!-- initialize my stuff -->
-    <script src="/js/all.js"></script>
-    <script src="/js/main.js"></script>
-<script src="/js/themes.js"></script>
-    <script src="/js/cloaks.js"></script>
-    <script src="/js/themes.js"></script>
-<link rel="stylesheet" href="/themes.css" />
-<link rel="stylesheet" href="/style.css" />
+  <!-- Google AdSense -->
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 
+  <script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3608320173533997"
+    crossorigin="anonymous">
+  </script>
 
-    <!-- seo + other things -->
-    <title>Settings | Selenite</title>
-    <link rel="icon" href="/favicon.ico" />
+  <!-- Identidade visual -->
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
 
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Dependências -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://ajax.googleapis.com">
 
-    <!-- toastify -->
-    <script></script>
-  </head>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
 
-  <body>
-    <header>
-      <a href="/index.html">Home</a>
-      <a href="/bookmarklets.html">Bookmarklets</a>
-            <a href="/projects.html">Games</a>
-      <a href="/settings.html">Settings</a>
-      <a href="/support.html">Support</a>
-      <a id="blank" href="#">Open Blank</a>
-      <a href="/about.html">About</a>
-      
-    </header>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css">
 
-    <main>
-      <h1>Settings</h1>
-      <form action="javascript:setCloakCookie();">
-        <h3>Website Name</h3>
-        <input type="text" id="webname" name="webname" placeholder="Selenite" /><br />
-        <h3>Website Icon</h3>
-        <input type="text" id="webicon" name="webicon" placeholder="https://selenite.cc/" /><br />
-        <h3>Or select a preset:</h3>
-        <select id="presetCloaks">
-          <option value="google">Google</option>
-          <option value="canvas">Canvas</option>
-          <option value="desmos">Desmos</option>
-          <option value="drive">Google Drive</option>
-          <option value="classroom">Google Classroom</option>
-          <option value="newtab">New Tab</option>
-          <option value="docs">Google Docs</option>
-          <option value="edpuzzle">Edpuzzle</option>
-          <option value="khan">Khan Academy</option>
-          <option value="quizlet">Quizlet</option>
-          <option value="schoology">Schoology</option>
-        </select><br />
-        <input id="websubmit" class="submit" type="submit" value="Set Tab Cloak" />
-      </form>
-      <button onclick="javascript:clearCloak();">Clear your current tab cloak</button>
-      <br />
-      <div class="samerow">
-      <input type="checkbox" id="discordIcon" name="discordIcon">
-      <label for="discordIcon">Disable Discord Icon</label><br>
-      </div>
-      <div class="samerow">
-        <input type="checkbox" id="blockClose" name="blockClose">
-        <label for="blockClose">Block tab from being closed</label><br>
-      </div>
-      <div class="samerow">
-        <input type="checkbox" id="tabDisguise" name="tabDisguise">
-        <label for="tabDisguise">Disguise your tab when you click off (currently only Google)</label><br>
-      </div>
-      <h3>Themes</h3>
-      <div class="samerow themebtns">
-        <button onclick="setTheme('main')" style="background-color: #3c096c; color: #fff; border: 5px solid #5a189a">selenite</button>
-        <button onclick="setTheme('light')" style="background-color: #bbbbbb; color: #1a1a1a; border: 5px solid #e6e6e6">light mode</button>
-        <button onclick="setTheme('dark')" style="background-color: #333333; color: #fff; border: 5px solid #444444">dark mode</button>
-        <button onclick="setTheme('egamepass')" style="background-color: #596eb1; color: #cbe0ff; border: 5px solid #5586e0">e-gamepass</button>
-        <button onclick="setTheme('cools1te')" style="background-color: #a134dc; color: #d3a4fa; border: 5px solid #b153e3">cools1te</button>
-        <button onclick="setTheme('sunset')" style="background-color: #537294; color: #fff; border: 5px solid #30719c">sunset</button>
-        <button onclick="setTheme('mountains')" style="background-color: #d37f7f; color: #fff; border: 5px solid #e28a8a">mountains</button>
-        <button onclick="setTheme('vaporwave')" style="background-color: #4b2d64; color: #fff; border: 5px solid #74568d">vaporwave</button>
-        <button onclick="customTheme()">custom</button>
-      </div>
-      <div id="customMenu" style="display: none;">
-        <p>Input BG Color</p>
-        <input type="color" id="inputbg"/>
-        <p>Input Border Color</p>
-        <input type="color" id="inputborder"/>
-        <p>UI Background Color</p>
-        <input type="color" id="uibg"/>
-        <p>Text Color</p>
-        <input type="color" id="textcolor"/>
-        <p>Background</p>
-        <input type="color" id="bg"/>
-        <p>or select an image (click enter to set)</p>
-        <input type="text" id="bgimg" placeholder="https://selenite.cc/" /><br />
-        <!--     --inputbg: #000000;
-    --inputborder: #000000;
-    --uibg: #000000;
-    --textcolor: #000;
-    --bg: #000000; -->
-      </div>
-      <br />
-      <form action="javascript:setPanicMode();">
-        <h3 for="panic">Website URL</h3>
-        <input type="text" id="panic" name="panic" placeholder="https://google.com" /><br />
-        <input id="panic" class="submit" type="submit" value="Set Panic Mode" />
-      </form>
-      <form action="javascript:setPassword();">
-        <h3 for="pass">Password to access website</h3>
-        <input type="text" id="pass" name="pass" placeholder="password" /><br />
-        <p>If a teacher tries to copy the URL from your browser, it will require a password to access the website.</p>
-        <p>If you type a wrong password, you will be locked out for 10 minutes, likewise, if you type the right password, it'll work for 10 minutes.</p>
-        <input id="setPass" class="submit" type="submit" value="Set Password" />
-        <button id="delPass" onclick="delPassword()">Delete Password</button>
-      </form>
-    </main>
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js">
+  </script>
 
-    <footer>
-      <a href="https://github.com/selenite-cc/Selenite">Source Code</a>
-      <a id="panicmode">Panic Mode</a>
-      <a href="/transfer.html">Transfer your data</a>
-      <a href="/suggest.html">Bug Reports</a>
-      <a href="https://discord.gg/7jyufnwJNf">Discord</a>
-      <a href="/suggest.html">Suggestions</a>
-      <a href="/contact.html">Contact</a>
-    </footer>
-  </body>
+  <!-- Scripts originais -->
+  <script src="/js/all.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/themes.js"></script>
+  <script src="/js/cloaks.js"></script>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="/themes.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/recreio.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body.rd-settings {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg, #100c18);
+      color: var(--textcolor, #f5f0ff);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .rd-settings .rd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px 6%;
+      background: var(--uibg, #171121);
+      border-bottom: 1px solid #ffffff12;
+    }
+
+    .rd-brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .rd-logo {
+      width: 180px;
+      max-width: 100%;
+      height: auto;
+      transition: transform 0.2s;
+    }
+
+    .rd-brand:hover .rd-logo {
+      transform: scale(1.03);
+    }
+
+    .rd-navigation {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rd-navigation a {
+      color: inherit;
+      padding: 10px 14px;
+      text-decoration: none;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .rd-navigation a:hover,
+    .rd-navigation .rd-active {
+      background: #a855f720;
+      color: #c084fc;
+    }
+
+    .settings-container {
+      width: min(1100px, 92%);
+      margin: 45px auto;
+      text-align: left;
+    }
+
+    .settings-heading {
+      margin-bottom: 32px;
+    }
+
+    .settings-tag {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #a855f715;
+      border: 1px solid #a855f730;
+      border-radius: 30px;
+      color: #c084fc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .settings-heading h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      margin: 18px 0 10px;
+      text-align: left;
+    }
+
+    .settings-heading h1 span {
+      color: #c084fc;
+    }
+
+    .settings-heading p {
+      opacity: 0.7;
+      line-height: 1.6;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .settings-card {
+      background: var(--uibg, #191322);
+      border: 1px solid #a855f725;
+      border-radius: 18px;
+      padding: 26px;
+      min-width: 0;
+      box-shadow: 0 6px 24px #00000015;
+    }
+
+    .settings-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 22px;
+    }
+
+    .card-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 45px;
+      height: 45px;
+      background: #a855f71c;
+      border-radius: 12px;
+      font-size: 22px;
+    }
+
+    .card-heading h2 {
+      font-size: 19px;
+      margin: 0 0 5px;
+      text-align: left;
+    }
+
+    .card-heading p {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.65;
+    }
+
+    .settings-card form {
+      margin: 0;
+      width: 100%;
+    }
+
+    .rd-field {
+      margin-bottom: 18px;
+    }
+
+    .rd-field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .settings-card input[type="text"],
+    .settings-card input[type="password"],
+    .settings-card select {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 13px 14px;
+      border: 1px solid var(--inputborder, #50316c);
+      border-radius: 10px;
+      background: var(--inputbg, #21172e);
+      color: var(--textcolor, #ffffff);
+      font-size: 14px;
+      text-align: left;
+      outline: none;
+    }
+
+    .settings-card input:focus,
+    .settings-card select:focus {
+      border-color: #a855f7;
+      box-shadow: 0 0 0 3px #a855f720;
+    }
+
+    .settings-card button,
+    .settings-card input[type="submit"],
+    .settings-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      min-height: 42px;
+      margin: 0;
+      padding: 11px 17px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: #7e22ce;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter 0.2s, transform 0.2s;
+    }
+
+    .settings-card button:hover,
+    .settings-card input[type="submit"]:hover,
+    .settings-link:hover {
+      filter: brightness(1.15);
+      transform: translateY(-1px);
+    }
+
+    .settings-card .secondary-button {
+      background: #a855f715;
+      border: 1px solid #a855f740;
+      color: #c084fc;
+    }
+
+    .settings-card .danger-button {
+      background: #ef444415;
+      border: 1px solid #ef444440;
+      color: #f87171;
+    }
+
+    .settings-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .setting-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 17px 0;
+      border-bottom: 1px solid #a855f71c;
+    }
+
+    .setting-option:last-child {
+      border-bottom: none;
+    }
+
+    .setting-option strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .setting-option small {
+      display: block;
+      font-size: 12px;
+      line-height: 1.5;
+      opacity: 0.65;
+    }
+
+    .setting-option input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      flex-shrink: 0;
+      width: 44px;
+      height: 24px;
+      margin: 0;
+      padding: 0;
+      border: 1px solid #ffffff20;
+      border-radius: 20px;
+      background: #40364e;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .setting-option input[type="checkbox"]::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s;
+    }
+
+    .setting-option input[type="checkbox"]:checked {
+      background: #9333ea;
+    }
+
+    .setting-option input[type="checkbox"]:checked::before {
+      transform: translateX(20px);
+    }
+
+    .themebtns {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    .settings-card .theme-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      min-width: 0;
+      min-height: 105px;
+      background: #a855f70b;
+      border: 1px solid #a855f735;
+      color: inherit;
+      border-radius: 12px;
+    }
+
+    .theme-preview {
+      display: block;
+      width: 100%;
+      height: 50px;
+      border-radius: 7px;
+      border: 1px solid #ffffff20;
+    }
+
+    .theme-main {
+      background: linear-gradient(135deg, #100c18, #7e22ce);
+    }
+
+    .theme-light {
+      background: linear-gradient(135deg, #ffffff, #bbbbbb);
+    }
+
+    .theme-dark {
+      background: linear-gradient(135deg, #111111, #444444);
+    }
+
+    .theme-egamepass {
+      background: linear-gradient(135deg, #203c70, #5586e0);
+    }
+
+    .theme-cools1te {
+      background: linear-gradient(135deg, #7623ab, #d3a4fa);
+    }
+
+    .theme-sunset {
+      background: linear-gradient(135deg, #537294, #ffae72);
+    }
+
+    .theme-mountains {
+      background: linear-gradient(135deg, #8f5050, #e28a8a);
+    }
+
+    .theme-vaporwave {
+      background: linear-gradient(135deg, #4b2d64, #ec4899);
+    }
+
+    .theme-custom {
+      background: linear-gradient(
+        135deg,
+        #ef4444,
+        #eab308,
+        #22c55e,
+        #3b82f6,
+        #a855f7
+      );
+    }
+
+    #customMenu {
+      margin-top: 24px;
+      padding: 20px;
+      border: 1px solid #a855f730;
+      border-radius: 12px;
+    }
+
+    .custom-colors {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .color-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      background: #a855f710;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .color-field input[type="color"] {
+      width: 38px;
+      height: 32px;
+      padding: 2px;
+      margin: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .settings-note {
+      padding: 14px;
+      border: 1px solid #a855f730;
+      border-radius: 10px;
+      background: #a855f70d;
+      font-size: 13px;
+      line-height: 1.6;
+      opacity: 0.85;
+    }
+
+    .rd-settings .rd-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 30px 6%;
+      border-top: 1px solid #ffffff12;
+      background: var(--uibg, #171121);
+    }
+
+    .rd-footer-brand p {
+      font-size: 12px;
+      opacity: 0.6;
+    }
+
+    .rd-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .rd-footer-links a {
+      color: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      opacity: 0.75;
+    }
+
+    .rd-footer-links a:hover {
+      color: #c084fc;
+      opacity: 1;
+    }
+
+    @media (max-width: 800px) {
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .themebtns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .custom-colors {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .rd-settings .rd-header {
+        justify-content: center;
+      }
+
+      .rd-logo {
+        width: 140px;
+      }
+
+      .rd-navigation {
+        justify-content: center;
+      }
+
+      .settings-container {
+        margin: 25px auto;
+      }
+
+      .settings-card {
+        padding: 18px;
+      }
+
+      .themebtns,
+      .custom-colors {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+
+</head>
+
+<body class="rd-settings">
+
+  <!-- Cabeçalho -->
+  <header class="rd-header">
+
+    <a class="rd-brand" href="/index.html"
+      aria-label="Recreio Digital — Página inicial">
+
+      <img src="/logo.png"
+        alt="Recreio Digital"
+        class="rd-logo">
+
+    </a>
+
+    <nav class="rd-navigation" aria-label="Navegação principal">
+
+      <a href="/index.html">Início</a>
+      <a href="/projects.html">Jogos</a>
+      <a href="/bookmarklets.html">Ferramentas</a>
+      <a class="rd-active" href="/settings.html" aria-current="page">
+        Configurações
+      </a>
+      <a href="/about.html">Sobre</a>
+
+    </nav>
+
+  </header>
+
+  <!-- Conteúdo -->
+  <main class="settings-container">
+
+    <div class="settings-heading">
+
+      <span class="settings-tag">
+        CENTRAL DE PERSONALIZAÇÃO
+      </span>
+
+      <h1>Configurações<span>.</span></h1>
+
+      <p>
+        Personalize o Recreio Digital e deixe sua experiência do seu jeito.
+      </p>
+
+    </div>
+
+    <div class="settings-grid">
+
+      <!-- Personalização da aba -->
+      <section class="settings-card">
+
+        <div class="card-heading">
+          <div class="card-icon">🖥️</div>
+          <div>
+            <h2>Identidade da aba</h2>
+            <p>Personalize o título e o ícone do site.</p>
+          </div>
+        </div>
+
+        <form action="javascript:setCloakCookie();">
+
+          <div class="rd-field">
+            <label for="webname">Nome da aba</label>
+            <input type="text"
+              id="webname"
+              name="webname"
+              placeholder="Recreio Digital">
+          </div>
+
+          <div class="rd-field">
+            <label for="webicon">URL do ícone</label>
+            <input type="text"
+              id="webicon"
+              name="webicon"
+              placeholder="/favicon.png">
+          </div>
+
+          <div class="rd-field">
+
+            <label for="presetCloaks">
+              Modelos predefinidos
+            </label>
+
+            <select id="presetCloaks">
+              <option value="google">Google</option>
+              <option value="canvas">Canvas</option>
+              <option value="desmos">Desmos</option>
+              <option value="drive">Google Drive</option>
+              <option value="classroom">Google Classroom</option>
+              <option value="newtab">Nova aba</option>
+              <option value="docs">Google Docs</option>
+              <option value="edpuzzle">Edpuzzle</option>
+              <option value="khan">Khan Academy</option>
+              <option value="quizlet">Quizlet</option>
+              <option value="schoology">Schoology</option>
+            </select>
+
+          </div>
+
+          <div class="settings-actions">
+
+            <input id="websubmit"
+              class="submit"
+              type="submit"
+              value="Salvar identidade">
+
+            <button type="button"
+              class="secondary-button"
+              onclick="clearCloak();">
+              Restaurar identidade
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- Preferências -->
+      <section class="settings-card">
+
+        <div class="card-heading">
+          <div class="card-icon">⚙️</div>
+          <div>
+            <h2>Preferências gerais</h2>
+            <p>Gerencie o comportamento do site.</p>
+          </div>
+        </div>
+
+        <label class="setting-option" for="discordIcon">
+
+          <div>
+            <strong>Ocultar ícone do Discord</strong>
+            <small>Remove o ícone do Discord da interface.</small>
+          </div>
+
+          <input type="checkbox"
+            id="discordIcon"
+            name="discordIcon">
+
+        </label>
+
+        <label class="setting-option" for="blockClose">
+
+          <div>
+            <strong>Proteção contra fechamento</strong>
+            <small>Solicita confirmação antes de sair da página.</small>
+          </div>
+
+          <input type="checkbox"
+            id="blockClose"
+            name="blockClose">
+
+        </label>
+
+        <label class="setting-option" for="tabDisguise">
+
+          <div>
+            <strong>Identidade alternativa</strong>
+            <small>Altera a identidade da aba quando perde o foco.</small>
+          </div>
+
+          <input type="checkbox"
+            id="tabDisguise"
+            name="tabDisguise">
+
+        </label>
+
+      </section>
+
+      <!-- Temas -->
+      <section class="settings-card full-width">
+
+        <div class="card-heading">
+          <div class="card-icon">🎨</div>
+          <div>
+            <h2>Aparência e temas</h2>
+            <p>Escolha o estilo visual que mais combina com você.</p>
+          </div>
+        </div>
+
+        <div class="themebtns">
+
+          <button type="button" class="theme-card"
+            onclick="setTheme('main')">
+            <span class="theme-preview theme-main"></span>
+            Recreio Digital
+          </button>
+
+          <button type="button" class="theme-card"
+            onclick="setTheme('light')">
+            <span class="theme-preview theme-light"></span>
+            Claro
+          </button>
+
+          <button type="button" class="theme-card"
+            onclick="setTheme('dark')">
+            <span class="theme-preview theme-dark"></span>
+            Escuro
+          </button>
+
+          <button type="button" class="theme-card"
+            onclick="setTheme('egamepass')">
+            <span class="theme-preview theme-egamepass"></span>
+            E-Gamepass
+          </button>
+
+          <button type="button" class="theme-card"
+            onclick="setTheme('cools1te')">
+            <span class="theme-preview theme-cools1te"></span>
+            Cools1te
+          </button>
+
+          <button type="button" class="theme-card"
+            onclick="setTheme('sunset')">
+            <span class="theme-preview theme-sunset"></span>
+            Pôr do sol
+          </button>
+
+          <button type="button" class="theme-card"
+            onclick="setTheme('mountains')">
+            <span class="theme-preview theme-mountains"></span>
+            Montanhas
+          </button>
+
+          <button type="button" class="theme-card"
+            onclick="setTheme('vaporwave')">
+            <span class="theme-preview theme-vaporwave"></span>
+            Vaporwave
+          </button>
+
+          <button type="button" class="theme-card"
+            onclick="customTheme()">
+            <span class="theme-preview theme-custom"></span>
+            Personalizado
+          </button>
+
+        </div>
+
+        <!-- Tema personalizado -->
+        <div id="customMenu" style="display: none;">
+
+          <h3>Personalizar cores</h3>
+
+          <div class="custom-colors">
+
+            <label class="color-field" for="inputbg">
+              Campos
+              <input type="color" id="inputbg">
+            </label>
+
+            <label class="color-field" for="inputborder">
+              Bordas
+              <input type="color" id="inputborder">
+            </label>
+
+            <label class="color-field" for="uibg">
+              Interface
+              <input type="color" id="uibg">
+            </label>
+
+            <label class="color-field" for="textcolor">
+              Texto
+              <input type="color" id="textcolor">
+            </label>
+
+            <label class="color-field" for="bg">
+              Fundo
+              <input type="color" id="bg">
+            </label>
+
+          </div>
+
+          <div class="rd-field">
+
+            <label for="bgimg">
+              Imagem de fundo
+            </label>
+
+            <input type="text"
+              id="bgimg"
+              placeholder="https://exemplo.com/imagem.png">
+
+            <p style="font-size: 12px; opacity: 0.65;">
+              Pressione Enter para aplicar a imagem.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Redirecionamento -->
+      <section class="settings-card">
+
+        <div class="card-heading">
+          <div class="card-icon">🔗</div>
+          <div>
+            <h2>Redirecionamento</h2>
+            <p>Configure um endereço alternativo.</p>
+          </div>
+        </div>
+
+        <form action="javascript:setPanicMode();">
+
+          <div class="rd-field">
+            <label for="panic">Endereço do site</label>
+            <input type="text"
+              id="panic"
+              name="panic"
+              placeholder="https://google.com">
+          </div>
+
+          <input class="submit"
+            type="submit"
+            value="Salvar endereço">
+
+        </form>
+
+      </section>
+
+      <!-- Senha -->
+      <section class="settings-card">
+
+        <div class="card-heading">
+          <div class="card-icon">🔒</div>
+          <div>
+            <h2>Senha de acesso</h2>
+            <p>Configure a proteção local existente.</p>
+          </div>
+        </div>
+
+        <form action="javascript:setPassword();">
+
+          <div class="rd-field">
+            <label for="pass">Senha</label>
+
+            <input type="password"
+              id="pass"
+              name="pass"
+              placeholder="Digite uma senha"
+              autocomplete="new-password">
+          </div>
+
+          <div class="settings-note">
+            Esta proteção funciona localmente no navegador
+            e não substitui um sistema de autenticação seguro.
+          </div>
+
+          <div class="settings-actions">
+
+            <input id="setPass"
+              class="submit"
+              type="submit"
+              value="Definir senha">
+
+            <button id="delPass"
+              type="button"
+              class="danger-button"
+              onclick="delPassword()">
+              Remover senha
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- Dados -->
+      <section class="settings-card full-width">
+
+        <div class="card-heading">
+          <div class="card-icon">💾</div>
+          <div>
+            <h2>Dados e restauração</h2>
+            <p>Gerencie suas preferências e seus dados.</p>
+          </div>
+        </div>
+
+        <p class="settings-note">
+          Você pode transferir seus dados ou restaurar
+          o tema e a identidade padrão do Recreio Digital.
+          A restauração não apaga intencionalmente
+          os dados salvos dos jogos.
+        </p>
+
+        <div class="settings-actions">
+
+          <a class="settings-link" href="/transfer.html">
+            Transferir dados
+          </a>
+
+          <button type="button"
+            class="secondary-button"
+            onclick="restoreAppearance()">
+            Restaurar aparência padrão
+          </button>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="rd-footer">
+
+    <div class="rd-footer-brand">
+
+      <strong>Recreio Digital</strong>
+      <p>Sua pausa, sua diversão.</p>
+      <p>Projeto baseado no Selenite.</p>
+
+    </div>
+
+    <nav class="rd-footer-links" aria-label="Links úteis">
+
+      <a href="https://github.com/jeffersonbaiak05-sudo/my-games">
+        Código-fonte
+      </a>
+
+      <a href="https://github.com/selenite-cc/Selenite">
+        Projeto original
+      </a>
+
+      <a id="panicmode" href="#">
+        Redirecionar
+      </a>
+
+      <a id="blank" href="#">
+        Abrir em nova aba
+      </a>
+
+      <a href="/support.html">Suporte</a>
+      <a href="/suggest.html">Sugestões</a>
+      <a href="/contact.html">Contato</a>
+
+    </nav>
+
+  </footer>
+
+  <!-- Restauração da aparência -->
+  <script>
+    function restoreAppearance() {
+
+      const confirmed = window.confirm(
+        "Deseja restaurar o tema e a identidade padrão?"
+      );
+
+      if (!confirmed) {
+        return;
+      }
+
+      if (typeof setTheme === "function") {
+        setTheme("main");
+      }
+
+      if (typeof clearCloak === "function") {
+        clearCloak();
+      }
+
+      window.location.reload();
+    }
+  </script>
+
+</body>
 </html>
-
-
