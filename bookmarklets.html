@@ -1,110 +1,989 @@
+
 <!DOCTYPE html>
-<html class="sl-theme-dark" lang="en">
-  <head>
-    <!-- initialize theme vars
-    https://coolors.co/10002b-240046-3c096c-5a189a-7b2cbf-9d4edd-c77dff-e0aaff -->
+<html class="sl-theme-dark" lang="pt-BR">
 
-    <!-- initialize externals -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
-    <script src=" https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js "></script>
-    
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css" />
-     <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js"></script>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100c18">
 
+  <meta name="description"
+    content="Explore as ferramentas e utilitários do Recreio Digital.">
 
-    <!-- initialize my stuff -->
-    <script src="/js/all.js"></script>
-    <script src="/js/main.js"></script>
-<script src="/js/themes.js"></script>
-    <link rel="stylesheet" href="/themes.css" />
-    <link rel="stylesheet" href="/style.css" />
+  <title>Ferramentas | Recreio Digital</title>
 
-    <!-- seo + other things -->
-    <title>Bookmarklets | Selenite</title>
-    <link rel="icon" href="/favicon.ico" />
+  <!-- Google AdSense -->
+  <link rel="preconnect"
+    href="https://pagead2.googlesyndication.com"
+    crossorigin>
 
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3608320173533997"
+    crossorigin="anonymous">
+  </script>
 
-    <!-- toastify -->
-    <script></script>
-  </head>
+  <!-- Identidade visual -->
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
 
-  <body>
-    <header>
-      <a href="/index.html">Home</a>
-      <a href="/bookmarklets.html">Bookmarklets</a>
-            <a href="/projects.html">Games</a>
-      <a href="/settings.html">Settings</a>
-      <a href="/support.html">Support</a>
-      <a id="blank" href="#">Open Blank</a>
-      <a href="/about.html">About</a>
-      
-    </header>
+  <!-- Dependências -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://ajax.googleapis.com">
 
-    <main id="main">
-      <h1>Bookmarklets</h1>
-      <h2>Official Selenite Bookmarklets</h2>
-      <div id="bookmarklets">
-      <div class="bookmarkletdiv">
-        <a href="javascript:var s = document.createElement('script');document.body.appendChild(s);s.src='https://cdn.jsdelivr.net/gh/skysthelimitt/selenite/js/savedownload.min.js';void(0);">Selenite Save Utility</a>
-        <p>This is the official Selenite Save Utility, which allows you to download your data from any website easily.</p>
-      </div>
-      <div class="bookmarkletdiv">
-        <a class="bookmarklet" href="javascript:var s = document.createElement('script');document.body.appendChild(s);s.src='https://cdn.jsdelivr.net/gh/skysthelimitt/selenite/js/uploaddownload.min.js';void(0);">Selenite Upload Utility</a>
-        <p>This is the official Selenite Upload Utility, which allows you to upload a Selenite save file to any website easily.</p>
-      </div>
-      <div class="bookmarkletdiv">
-      <a class="seleniteminified bookmarklet">Selenite Minified</a>
-      <p>This is a minified version of Selenite, that you can open at any time, without relying on a single website.</p>
-      </div>
-      <div class="bookmarkletdiv">
-        <a href="javascript:(function () {var a = document.createElement('script');a.src = 'data:text/javascript;base64,dmFyIGw9ZG9jdW1lbnQucXVlcnlTZWxlY3RvcigibGlua1tyZWwqPSdpY29uJ10iKXx8ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgibGluayIpO2wudHlwZT0iaW1hZ2UveC1pY29uIixsLnJlbD0ic2hvcnRjdXQgaWNvbiI7dmFyIGM9cHJvbXB0KCJTZWxlY3QgYSB0YWIgY2xvYWtcbjEuIENhbnZhc1xuMi4gZS1oYWxscGFzc1xuMy4gTmV3IFRhYiIpOzE9PWM/KGwuaHJlZj0iaHR0cHM6Ly9oYXJyaXNvbmJ1cmcuaW5zdHJ1Y3R1cmUuY29tL2Zhdmljb24uaWNvIixkb2N1bWVudC50aXRsZT0iRGFzaGJvYXJkIik6Mj09Yz8obC5ocmVmPSJodHRwczovL2VkdXNwaXJlc29sdXRpb25zLm9yZy93cC1jb250ZW50L3VwbG9hZHMvMjAyMC8wOS9jcm9wcGVkLWZhdmljb24tMjcweDI3MC0xLTE1MHgxNTAucG5nIixkb2N1bWVudC50aXRsZT0iRGlnaXRhbCBIYWxsIFBhc3MgfCBlLUhhbGwgUGFzcyB8IEVkdXNwaXJlIFNvbHV0aW9ucyIpOjM9PWMmJihsLmhyZWY9ImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBQkFBQUFBUUNBWUFBQUFmOC85aEFBQUEvVWxFUVZSNDJxMlMwUTNDTUF4RUdZRVJHSUZQMUZKMEpFWGlrdzFnQTlnQU5xQWJ3Q2FNd0FnZG9TTkFIcFZSRTdVSUlTS2QxRHErczMzTzZPOUgwbmd1ZHl6azY3bjhvMFY1eitVdk02MG5IOGtMK1cwZ05KQUcwT1J5aDE1eUpyY2o2UnRRYUtqMVYvVlFoZmIzTTJreWhJZ2NrcXRXb0R4QkppSFRha29jMk96aC9vZ1hJT29Da3dxVlowUUsrUTJFeElzR1FlYTNXQkNwM3dJV0pLbjlYMVk5czFkMDFvMmxBdUQyazBDOGN5bVRwbVlvNEJ0eXZDbDM3M3B3NnM2R0J4RE1SQVRUUXNSN1YyZ2l1SXdJZDdhQnRLT3ZIaEpDNlZaeWxmMnZrVFhGbmJpNmpmdXJWUzVDb2RHblk3TmprcjBKWnNjbkcrZXY1d2wxQnVrcWM0Q0I3Z0FBQUFCSlJVNUVya0pnZ2c9PSIsZG9jdW1lbnQudGl0bGU9Ik5ldyBUYWIiKTs=';document.body.appendChild(a);}())" class="bookmarklet">The Ultimate Tab Cloak</a>
-        <p>Disguise any website you're on as Canvas, Desmos, or Google Drive!</p>
-      </div>
-      <h2>Other Bookmarklets</h2>
-      <div class="bookmarkletdiv">
-        <a class="caraxle bookmarklet">Car Axle Client</a>
-        <p>Car Axle Client is a bookmarklet with tons of features, including a mini browser, YouTube embedder, and tons of other smaller scripts! (made by <a style="font-size: 16px;" href="https://github.com/Penguinify">Penguinify</a>)</p>
-        </div>
-      <div class="bookmarkletdiv">
-      <a href='javascript:console.log(document.body.contentEditable="true"==document.body.contentEditable?"false":"true");' class="bookmarklet">Edit any page</a>
-      <p>This allows you to edit the text of any webpage.</p>
-      </div>
-      <div class="bookmarkletdiv">
-      <a href="javascript:(function () {var script=document.createElement('script');script.src='https://x-ray-goggles.mouse.org/webxray.js';script.className='webxray';script.setAttribute('data-lang','en-US');script.setAttribute('data-baseuri','https://x-ray-goggles.mouse.org');document.body.appendChild(script);}())" class="bookmarklet">X-Ray Goggles</a>
-      <p>This allows you to view and edit the source code of any website, like a more powerful version of "Edit any page".</p>
-      </div>
-      <div class="bookmarkletdiv">
-      <a href="javascript:document.querySelectorAll('*').forEach(e=>e.setAttribute('style','background-color:#222;background-image:none;color:#'+(/^A|BU/.test(e.tagName)?'36c;text-decoration:underline;':'eee;')+e.getAttribute('style')))" class="bookmarklet">Dark Mode</a>
-      <p>This sets any page to dark mode.</p>
-      </div>
-      <div class="bookmarkletdiv">
-      <a href='javascript:void(document.head.appendChild(document.createElement("script")).src="https://cdn.jsdelivr.net/gh/Krazete/bookmarklets/piano.min.js")' class="bookmarklet">Piano</a>
-      <p>This adds a piano to the page.</p>
-      </div>
-      <div class="bookmarkletdiv">
-      <a href='javascript:(function()%7B(function() %7Bvar x %3D document.createElement("script")%3Bx.src %3D "https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FSnowLord7%2Fdevconsole%40master%2Fmain.js"%3Bx.onload %3D alert("Loaded Developer Console!")%3Bdocument.head.appendChild(x)%3B%7D)()%7D)()' class="bookmarklet">Developer Console</a>
-      <p>This adds all features of the developer console to whatever page your on.</p>
-      </div>
-      <div class="bookmarkletdiv">
-      <a href="javascript:var s = document.createElement('script');s.type='text/javascript';document.body.appendChild(s);s.src='https://cdn.jsdelivr.net/gh/skysthelimitt/Selenite/js/asteroids.min.js';void(0);" class="bookmarklet">Asteroids</a>
-      <p>This allows you to play Asteroids on the website you are on, destroying everything.</p>
-      </div>
-      <div class="bookmarkletdiv">
-      <a href="javascript:var s = document.createElement('script');s.type='text/javascript';document.body.appendChild(s);s.src='https://cdn.jsdelivr.net/gh/skysthelimitt/Selenite/js/katamari.js';void(0);" class="bookmarklet">Katamari</a>
-      <p>This allows you to collect the words on the page into a ball. Fun game, I recommend playing it.</p>
-      </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css">
+
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js">
+  </script>
+
+  <!-- Scripts originais -->
+  <script src="/js/all.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/themes.js"></script>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="/themes.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/recreio.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body.rd-tools {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg, #100c18);
+      color: var(--textcolor, #f5f0ff);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .rd-tools .rd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px 6%;
+      background: var(--uibg, #171121);
+      border-bottom: 1px solid #ffffff12;
+    }
+
+    .rd-brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .rd-logo {
+      width: 180px;
+      max-width: 100%;
+      height: auto;
+      transition: transform 0.2s ease;
+    }
+
+    .rd-brand:hover .rd-logo {
+      transform: scale(1.03);
+    }
+
+    .rd-navigation {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rd-navigation a {
+      padding: 10px 14px;
+      border-radius: 9px;
+      color: inherit;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .rd-navigation a:hover,
+    .rd-navigation .rd-active {
+      background: #a855f720;
+      color: #c084fc;
+    }
+
+    .tools-container {
+      width: min(1200px, 92%);
+      margin: 45px auto;
+      text-align: left;
+    }
+
+    .tools-heading {
+      margin-bottom: 28px;
+    }
+
+    .tools-tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid #a855f730;
+      border-radius: 30px;
+      background: #a855f715;
+      color: #c084fc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .tools-heading h1 {
+      margin: 18px 0 10px;
+      font-size: clamp(32px, 5vw, 48px);
+      text-align: left;
+    }
+
+    .tools-heading h1 span {
+      color: #c084fc;
+    }
+
+    .tools-heading p {
+      opacity: 0.75;
+      line-height: 1.7;
+    }
+
+    .tools-notice {
+      padding: 18px;
+      margin-bottom: 25px;
+      background: #a855f70c;
+      border: 1px solid #a855f730;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .tools-search {
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    .tools-search input {
+      width: 100%;
+      max-width: 100%;
+      padding: 16px 18px 16px 46px;
+      margin: 0;
+      background: var(--inputbg, #21172e);
+      color: var(--textcolor, #ffffff);
+      border: 1px solid var(--inputborder, #50316c);
+      border-radius: 12px;
+      font-size: 15px;
+      text-align: left;
+      outline: none;
+    }
+
+    .tools-search input:focus {
+      border-color: #a855f7;
+      box-shadow: 0 0 0 3px #a855f720;
+    }
+
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      left: 16px;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .tools-section {
+      margin-bottom: 35px;
+    }
+
+    .section-heading {
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 7px;
+      font-size: 23px;
+      text-align: left;
+    }
+
+    .section-heading p {
+      margin: 0;
+      opacity: 0.65;
+      font-size: 13px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      width: 100%;
+    }
+
+    .rd-tools #bookmarklets {
+      display: block;
+      width: 100%;
+    }
+
+    .rd-tools .tool-card {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      width: auto;
+      min-width: 0;
+      margin: 0;
+      padding: 22px;
+      background: var(--uibg, #191322);
+      border: 1px solid #a855f730;
+      border-radius: 16px;
+      text-align: left;
+      box-shadow: 0 6px 24px #00000015;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .rd-tools .tool-card:hover {
+      transform: translateY(-3px);
+      border-color: #a855f780;
+    }
+
+    .rd-tools .tool-card[hidden] {
+      display: none !important;
+    }
+
+    .tool-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+      background: #a855f720;
+      border-radius: 12px;
+      font-size: 24px;
+    }
+
+    .tool-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      text-align: left;
+    }
+
+    .tool-card p {
+      flex: 1;
+      margin: 0 0 18px;
+      font-size: 13px;
+      line-height: 1.7;
+      opacity: 0.75;
+    }
+
+    .tool-category {
+      align-self: flex-start;
+      padding: 5px 9px;
+      margin-bottom: 12px;
+      background: #a855f715;
+      border-radius: 6px;
+      color: #c084fc;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .rd-tools .tool-card .tool-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      width: 100%;
+      padding: 11px 15px;
+      margin: 0;
+      background: #7e22ce;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+
+    .rd-tools .tool-card .tool-button:hover {
+      filter: brightness(1.2);
+    }
+
+    .tool-card .tool-credit {
+      margin-top: 10px;
+      font-size: 11px;
+      opacity: 0.65;
+    }
+
+    .tool-credit a {
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .tools-security {
+      margin-top: 25px;
+      padding: 18px;
+      border: 1px solid #eab30840;
+      border-radius: 12px;
+      background: #eab3080c;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .tools-security strong {
+      color: #eab308;
+    }
+
+    #tools-empty {
+      padding: 40px 20px;
+      text-align: center;
+      opacity: 0.7;
+    }
+
+    .rd-tools .rd-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 30px 6%;
+      background: var(--uibg, #171121);
+      border-top: 1px solid #ffffff12;
+    }
+
+    .rd-footer-brand p {
+      font-size: 12px;
+      opacity: 0.65;
+    }
+
+    .rd-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .rd-footer-links a {
+      color: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      opacity: 0.75;
+    }
+
+    .rd-footer-links a:hover {
+      color: #c084fc;
+      opacity: 1;
+    }
+
+    @media (max-width: 950px) {
+      .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .rd-tools .rd-header {
+        justify-content: center;
+      }
+
+      .rd-logo {
+        width: 140px;
+      }
+
+      .rd-navigation {
+        justify-content: center;
+      }
+
+      .tools-container {
+        margin: 25px auto;
+      }
+
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rd-tools .tool-card {
+        padding: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+
+</head>
+
+<body class="rd-tools">
+
+  <!-- Cabeçalho -->
+  <header class="rd-header">
+
+    <a class="rd-brand"
+      href="/index.html"
+      aria-label="Recreio Digital — Página inicial">
+
+      <img src="/logo.png"
+        alt="Recreio Digital"
+        class="rd-logo">
+
+    </a>
+
+    <nav class="rd-navigation"
+      aria-label="Navegação principal">
+
+      <a href="/index.html">Início</a>
+      <a href="/projects.html">Jogos</a>
+
+      <a class="rd-active"
+        href="/bookmarklets.html"
+        aria-current="page">
+        Ferramentas
+      </a>
+
+      <a href="/settings.html">Configurações</a>
+      <a href="/about.html">Sobre</a>
+
+    </nav>
+
+  </header>
+
+  <!-- Conteúdo -->
+  <main id="main" class="tools-container">
+
+    <div class="tools-heading">
+
+      <span class="tools-tag">
+        CENTRAL DE UTILITÁRIOS
+      </span>
+
+      <h1>Ferramentas<span>.</span></h1>
+
+      <p>
+        Descubra utilitários, recursos de personalização
+        e pequenas experiências interativas.
+      </p>
+
     </div>
-    </main>
 
-    <footer>
-      <a href="https://github.com/selenite-cc/Selenite">Source Code</a>
-      <a id="panicmode">Panic Mode</a>
-      <a href="/transfer.html">Transfer your data</a>
-      <a href="/suggest.html">Bug Reports</a>
-      <a href="https://discord.gg/7jyufnwJNf">Discord</a>
-      <a href="/suggest.html">Suggestions</a>
-      <a href="/contact.html">Contact</a>
-    </footer>
-  </body>
+    <!-- Instruções -->
+    <div class="tools-notice">
+
+      💡 <strong>Como utilizar:</strong>
+      os bookmarklets são pequenos códigos JavaScript.
+      Arraste o botão de uma ferramenta para a barra
+      de favoritos do navegador para utilizá-la
+      posteriormente em páginas compatíveis.
+
+    </div>
+
+    <!-- Pesquisa -->
+    <div class="tools-search">
+
+      <span class="search-icon">🔍</span>
+
+      <input type="search"
+        id="toolSearch"
+        aria-label="Pesquisar ferramentas"
+        placeholder="Pesquisar ferramentas..."
+        autocomplete="off">
+
+    </div>
+
+    <div id="bookmarklets">
+
+      <!-- Ferramentas principais -->
+      <section class="tools-section">
+
+        <div class="section-heading">
+          <h2>Gerenciamento e personalização</h2>
+          <p>Utilitários herdados do projeto Selenite.</p>
+        </div>
+
+        <div class="tools-grid">
+
+          <!-- Exportar dados -->
+          <article class="bookmarkletdiv tool-card">
+
+            <div class="tool-icon">💾</div>
+
+            <span class="tool-category">
+              Dados
+            </span>
+
+            <h3>Exportar progresso</h3>
+
+            <p>
+              Ferramenta original do Selenite para
+              exportação de dados em páginas compatíveis.
+            </p>
+
+            <a class="bookmarklet tool-button"
+              href="/transfer.html">
+
+              Acessar transferência
+
+            </a>
+
+          </article>
+
+          <!-- Importar dados -->
+          <article class="bookmarkletdiv tool-card">
+
+            <div class="tool-icon">📥</div>
+
+            <span class="tool-category">
+              Dados
+            </span>
+
+            <h3>Importar progresso</h3>
+
+            <p>
+              Recupere arquivos de progresso compatíveis
+              utilizando nossa central de transferência.
+            </p>
+
+            <a class="tool-button"
+              href="/transfer.html">
+
+              Importar dados
+
+            </a>
+
+          </article>
+
+          <!-- Selenite Minified -->
+          <article class="bookmarkletdiv tool-card">
+
+            <div class="tool-icon">⚡</div>
+
+            <span class="tool-category">
+              Projeto original
+            </span>
+
+            <h3>Selenite Minified</h3>
+
+            <p>
+              Conheça o projeto original e suas
+              ferramentas de navegação.
+            </p>
+
+            <a class="tool-button"
+              href="https://github.com/selenite-cc/Selenite"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              Conhecer projeto
+
+            </a>
+
+          </article>
+
+          <!-- Personalização -->
+          <article class="bookmarkletdiv tool-card">
+
+            <div class="tool-icon">🎨</div>
+
+            <span class="tool-category">
+              Personalização
+            </span>
+
+            <h3>Personalizar aparência</h3>
+
+            <p>
+              Configure a aparência e as preferências
+              do Recreio Digital.
+            </p>
+
+            <a class="tool-button"
+              href="/settings.html">
+
+              Abrir configurações
+
+            </a>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- Outros utilitários -->
+      <section class="tools-section">
+
+        <div class="section-heading">
+          <h2>Outras ferramentas</h2>
+          <p>Utilitários para explorar e personalizar páginas.</p>
+        </div>
+
+        <div class="tools-grid">
+
+          <!-- Car Axle -->
+          <article class="bookmarkletdiv tool-card">
+
+            <div class="tool-icon">🧰</div>
+
+            <span class="tool-category">
+              Utilitário externo
+            </span>
+
+            <h3>Car Axle Client</h3>
+
+            <p>
+              Conjunto de ferramentas desenvolvido
+              pela comunidade.
+            </p>
+
+            <a class="tool-button"
+              href="https://github.com/Penguinify"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              Conhecer ferramenta
+
+            </a>
+
+            <div class="tool-credit">
+              Criado por
+              <a href="https://github.com/Penguinify">
+                Penguinify
+              </a>
+            </div>
+
+          </article>
+
+          <!-- Editar página -->
+          <article class="bookmarkletdiv tool-card">
+
+            <div class="tool-icon">✏️</div>
+
+            <span class="tool-category">
+              Desenvolvimento
+            </span>
+
+            <h3>Editar página</h3>
+
+            <p>
+              Permite editar temporariamente os textos
+              exibidos em uma página. As alterações
+              não modificam o site original.
+            </p>
+
+            <a class="bookmarklet tool-button"
+              href="javascript:void(document.body.contentEditable=document.body.contentEditable==='true'?'false':'true');">
+
+              Editar página
+
+            </a>
+
+          </article>
+
+          <!-- X-Ray Goggles -->
+          <article class="bookmarkletdiv tool-card">
+
+            <div class="tool-icon">🔎</div>
+
+            <span class="tool-category">
+              Desenvolvimento
+            </span>
+
+            <h3>X-Ray Goggles</h3>
+
+            <p>
+              Ferramenta externa para explorar e
+              modificar visualmente elementos HTML.
+            </p>
+
+            <a class="tool-button"
+              href="https://x-ray-goggles.mouse.org/"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              Conhecer ferramenta
+
+            </a>
+
+          </article>
+
+          <!-- Modo escuro -->
+          <article class="bookmarkletdiv tool-card">
+
+            <div class="tool-icon">🌙</div>
+
+            <span class="tool-category">
+              Aparência
+            </span>
+
+            <h3>Modo escuro</h3>
+
+            <p>
+              Aplica um filtro visual escuro à página.
+              Execute novamente para desativar.
+            </p>
+
+            <a class="bookmarklet tool-button"
+              href="javascript:(function(){var s=document.getElementById('rd-dark-filter');if(s){s.remove();return;}s=document.createElement('style');s.id='rd-dark-filter';s.textContent='html{filter:invert(1) hue-rotate(180deg)!important;background:white!important;}img,video,canvas{filter:invert(1) hue-rotate(180deg)!important;}';document.head.appendChild(s);})();">
+
+              Alternar modo escuro
+
+            </a>
+
+          </article>
+
+          <!-- Piano -->
+          <article class="bookmarkletdiv tool-card">
+
+            <div class="tool-icon">🎹</div>
+
+            <span class="tool-category">
+              Diversão
+            </span>
+
+            <h3>Piano virtual</h3>
+
+            <p>
+              Conheça o projeto de piano interativo
+              desenvolvido por Krazete.
+            </p>
+
+            <a class="tool-button"
+              href="https://github.com/Krazete/bookmarklets"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              Conhecer projeto
+
+            </a>
+
+          </article>
+
+          <!-- Console -->
+          <article class="bookmarkletdiv tool-card">
+
+            <div class="tool-icon">💻</div>
+
+            <span class="tool-category">
+              Desenvolvimento
+            </span>
+
+            <h3>Console de desenvolvedor</h3>
+
+            <p>
+              Inspecione elementos e analise erros
+              utilizando as ferramentas nativas
+              do seu navegador.
+            </p>
+
+            <button type="button"
+              class="tool-button"
+              onclick="showDevToolsHelp()">
+
+              Como utilizar
+
+            </button>
+
+          </article>
+
+          <!-- Asteroids -->
+          <article class="bookmarkletdiv tool-card">
+
+            <div class="tool-icon">🚀</div>
+
+            <span class="tool-category">
+              Minijogo
+            </span>
+
+            <h3>Asteroids</h3>
+
+            <p>
+              Uma experiência inspirada no clássico
+              jogo de naves espaciais.
+            </p>
+
+            <a class="tool-button"
+              href="/projects.html?q=Asteroids">
+
+              Procurar jogo
+
+            </a>
+
+          </article>
+
+          <!-- Katamari -->
+          <article class="bookmarkletdiv tool-card">
+
+            <div class="tool-icon">🌀</div>
+
+            <span class="tool-category">
+              Minijogo
+            </span>
+
+            <h3>Katamari</h3>
+
+            <p>
+              Experiência interativa inspirada
+              na coleta de objetos pela página.
+            </p>
+
+            <a class="tool-button"
+              href="https://github.com/selenite-cc/Selenite"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              Conhecer projeto
+
+            </a>
+
+          </article>
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- Nenhum resultado -->
+    <div id="tools-empty" hidden>
+
+      <h3>Nenhuma ferramenta encontrada</h3>
+
+      <p>Tente pesquisar utilizando outro nome.</p>
+
+    </div>
+
+    <!-- Segurança -->
+    <div class="tools-security">
+
+      <strong>🛡️ Segurança:</strong>
+
+      bookmarklets podem executar código no contexto
+      da página aberta. Utilize somente ferramentas
+      confiáveis e evite executá-las em páginas
+      bancárias, contas pessoais ou sites com
+      informações sensíveis.
+
+    </div>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="rd-footer">
+
+    <div class="rd-footer-brand">
+
+      <strong>Recreio Digital</strong>
+
+      <p>Sua pausa, sua diversão.</p>
+
+      <p>Projeto baseado no Selenite.</p>
+
+    </div>
+
+    <nav class="rd-footer-links"
+      aria-label="Links úteis">
+
+      <a href="https://github.com/jeffersonbaiak05-sudo/my-games">
+        Código-fonte
+      </a>
+
+      <a href="https://github.com/selenite-cc/Selenite">
+        Projeto original
+      </a>
+
+      <a href="/transfer.html">Transferir dados</a>
+
+      <a href="/support.html">Suporte</a>
+
+      <a href="/suggest.html">Sugestões</a>
+
+      <a href="/contact.html">Contato</a>
+
+    </nav>
+
+  </footer>
+
+  <!-- Pesquisa de ferramentas -->
+  <script>
+    (() => {
+      "use strict";
+
+      const search = document.getElementById("toolSearch");
+
+      const cards = Array.from(
+        document.querySelectorAll(".tool-card")
+      );
+
+      const sections = Array.from(
+        document.querySelectorAll(".tools-section")
+      );
+
+      const empty = document.getElementById("tools-empty");
+
+      function normalizeText(value) {
+        return value
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function filterTools() {
+
+        const query = normalizeText(
+          search.value.trim()
+        );
+
+        let visible = 0;
+
+        cards.forEach(card => {
+
+          const content = normalizeText(
+            card.textContent
+          );
+
+          const match = content.includes(query);
+
+          card.hidden = !match;
+
+          if (match) {
+            visible++;
+          }
+
+        });
+
+        sections.forEach(section => {
+
+          const hasVisibleCards =
+            section.querySelector(
+              ".tool-card:not([hidden])"
+            );
+
+          section.hidden = !hasVisibleCards;
+
+        });
+
+        empty.hidden = visible !== 0;
+
+      }
+
+      search.addEventListener("input", filterTools);
+
+      filterTools();
+
+    })();
+
+    function showDevToolsHelp() {
+      alert(
+        "Para abrir o console de desenvolvedor:\n\n" +
+        "Windows/Linux: F12 ou Ctrl + Shift + I\n" +
+        "macOS: Command + Option + I"
+      );
+    }
+  </script>
+
+</body>
 </html>
