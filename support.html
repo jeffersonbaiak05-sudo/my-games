@@ -1,64 +1,1670 @@
+
 <!DOCTYPE html>
-<html class="sl-theme-dark" lang="en">
-  <head>
-    <!-- initialize theme vars
-    https://coolors.co/10002b-240046-3c096c-5a189a-7b2cbf-9d4edd-c77dff-e0aaff -->
+<html class="sl-theme-dark" lang="pt-BR">
 
-    <!-- initialize externals -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
-    <script src=" https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js "></script>
-    
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css" />
-     <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js"></script>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100c18">
+  <meta name="description" content="Apoie o Recreio Digital e ajude nossa biblioteca de jogos gratuitos a crescer.">
 
+  <title>Apoie o projeto | Recreio Digital</title>
 
-    <!-- initialize my stuff -->
-    <script src="/js/all.js"></script>
-    <script src="/js/main.js"></script>
-<script src="/js/themes.js"></script>
-    <link rel="stylesheet" href="/themes.css" />
-    <link rel="stylesheet" href="/style.css" />
+  <!-- Google AdSense -->
+  <script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3608320173533997"
+    crossorigin="anonymous">
+  </script>
 
-    <!-- seo + other things -->
-    <title>Support | Selenite</title>
-    <link rel="icon" href="/favicon.ico" />
+  <!-- Identidade visual -->
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
 
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-  </head>
+  <!-- Dependências -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://ajax.googleapis.com">
 
-  <body id="noscroll">
-    <header>
-      <a href="/index.html">Home</a>
-      <a href="/bookmarklets.html">Bookmarklets</a>
-            <a href="/projects.html">Games</a>
-      <a href="/settings.html">Settings</a>
-      <a href="/support.html">Support</a>
-      <a id="blank" href="#">Open Blank</a>
-      <a href="/about.html">About</a>
-      
-    </header>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
 
-    <main id="main" class="noscroll">
-      <h1>support selenite</h1>
-      <p>i dont make anything off of this website, so anything would be greatly appreciated!</p>
-      <div class="samerow">
-        <div class="img-container">
-          <a href="https://patreon.com/selenitecc"><img src="img/Digital-Patreon-Logo_White.png"></a>
-        </div>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css">
+
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js">
+  </script>
+
+  <!-- Biblioteca de QR Code -->
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js">
+  </script>
+
+  <!-- Scripts originais -->
+  <script src="/js/all.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/themes.js"></script>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="/themes.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/recreio.css">
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body.rd-support {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #100c18;
+      color: #f5f0ff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .rd-support .rd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px 6%;
+      background: #171121;
+      border-bottom: 1px solid #ffffff12;
+    }
+
+    .rd-brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .rd-logo {
+      display: block;
+      width: 180px;
+      max-width: 100%;
+      height: auto;
+      transition: transform 0.2s ease;
+    }
+
+    .rd-brand:hover .rd-logo {
+      transform: scale(1.03);
+    }
+
+    .rd-navigation {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rd-navigation a {
+      padding: 10px 14px;
+      border-radius: 9px;
+      color: #e9dff5;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .rd-navigation a:hover,
+    .rd-navigation .rd-active {
+      background: #a855f720;
+      color: #c084fc;
+    }
+
+    /* Conteúdo principal */
+
+    .rd-support .support-container {
+      flex: 1;
+      width: min(1000px, 92%);
+      margin: 45px auto;
+      text-align: center;
+    }
+
+    .support-hero {
+      padding: 35px 15px 45px;
+    }
+
+    .support-heart {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 25px;
+      border: 1px solid #a855f740;
+      border-radius: 50%;
+      background: #a855f720;
+      font-size: 42px;
+      box-shadow: 0 0 35px #a855f720;
+    }
+
+    .support-tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 30px;
+      border: 1px solid #a855f730;
+      background: #a855f715;
+      color: #c084fc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .support-hero h1 {
+      margin: 20px 0 15px;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .support-hero h1 span {
+      color: #c084fc;
+    }
+
+    .support-hero p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: #bdb0ce;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    /* Cartões */
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .support-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      padding: 26px;
+      background: #191322;
+      border: 1px solid #a855f730;
+      border-radius: 18px;
+      text-align: left;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .support-card:hover {
+      transform: translateY(-3px);
+      border-color: #a855f780;
+    }
+
+    .support-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 18px;
+      background: #a855f720;
+      border-radius: 13px;
+      font-size: 25px;
+    }
+
+    .support-card h2 {
+      margin: 0 0 12px;
+      font-size: 21px;
+      text-align: left;
+    }
+
+    .support-card p {
+      flex: 1;
+      margin: 0 0 22px;
+      color: #bdb0ce;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .rd-support .support-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      margin: 0;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #7e22ce;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+
+    .rd-support .support-button:hover {
+      filter: brightness(1.2);
+    }
+
+    .rd-support .support-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: none;
+    }
+
+    .rd-support .secondary-button {
+      background: #30203f;
+      color: #e9d5ff;
+      border: 1px solid #a855f740;
+    }
+
+    /* Janela de doação Pix */
+
+    #pix-dialog {
+      --width: 510px;
+    }
+
+    #pix-dialog::part(panel) {
+      background: #191322;
+      color: #f5f0ff;
+      border: 1px solid #a855f750;
+      border-radius: 20px;
+    }
+
+    #pix-dialog::part(header) {
+      border-bottom: 1px solid #a855f730;
+    }
+
+    #pix-dialog::part(title) {
+      font-weight: 700;
+    }
+
+    #pix-dialog::part(body) {
+      padding: 24px;
+    }
+
+    .pix-intro {
+      color: #bdb0ce;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .pix-label {
+      display: block;
+      margin: 18px 0 10px;
+      color: #f5f0ff;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .pix-values {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .rd-support .pix-value {
+      width: 100%;
+      min-height: 44px;
+      margin: 0;
+      padding: 12px 8px;
+      border: 1px solid #a855f740;
+      border-radius: 10px;
+      background: #21172e;
+      color: #e9d5ff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .rd-support .pix-value:hover {
+      border-color: #c084fc;
+    }
+
+    .rd-support .pix-value.active {
+      background: #7e22ce;
+      border-color: #c084fc;
+      color: #ffffff;
+    }
+
+    .pix-custom {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      background: #100c18;
+      border: 1px solid #a855f740;
+      border-radius: 10px;
+    }
+
+    .pix-custom span {
+      color: #c084fc;
+      font-weight: 700;
+    }
+
+    .rd-support .pix-custom input {
+      width: 100%;
+      min-width: 0;
+      padding: 6px;
+      margin: 0;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      outline: none;
+      font-size: 17px;
+      text-align: left;
+    }
+
+    .pix-custom:focus-within {
+      border-color: #c084fc;
+      box-shadow: 0 0 0 3px #a855f720;
+    }
+
+    .pix-total {
+      margin: 22px 0;
+      padding: 20px;
+      border-radius: 12px;
+      background: #a855f710;
+      border: 1px solid #a855f730;
+      text-align: center;
+    }
+
+    .pix-total p {
+      margin: 0 0 8px;
+      color: #bdb0ce;
+      font-size: 13px;
+    }
+
+    #pix-total-value {
+      color: #c084fc;
+      font-size: 34px;
+      font-weight: 800;
+    }
+
+    .pix-recipient {
+      padding: 16px;
+      margin: 18px 0;
+      border: 1px solid #a855f730;
+      border-radius: 12px;
+      background: #100c18;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    .pix-recipient small {
+      display: block;
+      margin-bottom: 6px;
+      color: #bdb0ce;
+    }
+
+    .pix-recipient strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .pix-recipient p {
+      margin: 5px 0;
+      color: #bdb0ce;
+      font-size: 13px;
+    }
+
+    .pix-key {
+      padding: 12px;
+      margin: 12px 0;
+      border: 1px dashed #a855f750;
+      border-radius: 8px;
+      color: #e9d5ff;
+      font-family: monospace;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    /* QR Code */
+
+    #pix-result {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    #pix-result[hidden] {
+      display: none !important;
+    }
+
+    #pix-qrcode {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 100%;
+      padding: 20px;
+      margin: 15px auto;
+      background: #ffffff;
+      border-radius: 15px;
+    }
+
+    #pix-qrcode canvas,
+    #pix-qrcode img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .pix-instructions {
+      color: #bdb0ce;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .rd-support #pix-code {
+      display: block;
+      width: 100%;
+      min-height: 95px;
+      padding: 12px;
+      margin: 15px 0;
+      resize: vertical;
+      background: #100c18;
+      border: 1px solid #a855f740;
+      border-radius: 10px;
+      color: #e9d5ff;
+      font-family: monospace;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+
+    #pix-error {
+      color: #fca5a5;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .pix-security {
+      padding: 14px;
+      margin-top: 18px;
+      border: 1px solid #34d39930;
+      border-radius: 10px;
+      background: #34d3990a;
+      color: #a7f3d0;
+      font-size: 12px;
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    /* Transparência */
+
+    .support-info {
+      margin-top: 30px;
+      padding: 25px;
+      background: #a855f70b;
+      border: 1px solid #a855f730;
+      border-radius: 15px;
+      text-align: left;
+    }
+
+    .support-info h2 {
+      margin: 0 0 15px;
+      font-size: 20px;
+      text-align: left;
+    }
+
+    .support-info p {
+      margin: 8px 0;
+      color: #bdb0ce;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .support-info ul {
+      padding-left: 22px;
+      color: #bdb0ce;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .support-thanks {
+      margin: 35px 0 10px;
+      color: #c084fc;
+      font-size: 15px;
+    }
+
+    /* Rodapé */
+
+    .rd-support .rd-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 25px;
+      padding: 30px 6%;
+      background: #171121;
+      border-top: 1px solid #ffffff12;
+    }
+
+    .rd-footer-brand p {
+      margin: 7px 0;
+      color: #bdb0ce;
+      font-size: 12px;
+    }
+
+    .rd-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .rd-footer-links a {
+      color: #bdb0ce;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .rd-footer-links a:hover {
+      color: #c084fc;
+    }
+
+    /* Notificações */
+
+    #support-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 99999;
+      max-width: calc(100% - 40px);
+      padding: 15px 22px;
+      background: #251735;
+      color: #ffffff;
+      border: 1px solid #a855f760;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px #00000040;
+      font-size: 14px;
+    }
+
+    #support-toast[hidden] {
+      display: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #c084fc;
+      outline-offset: 3px;
+    }
+
+    /* Responsividade */
+
+    @media (max-width: 650px) {
+
+      .rd-support .rd-header {
+        justify-content: center;
+      }
+
+      .rd-logo {
+        width: 140px;
+      }
+
+      .rd-navigation {
+        justify-content: center;
+      }
+
+      .support-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rd-support .support-container {
+        margin: 25px auto;
+      }
+
+      .support-hero {
+        padding: 20px 5px 30px;
+      }
+
+      .support-card {
+        padding: 22px;
+      }
+
+      .rd-support .rd-footer {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .rd-footer-links {
+        justify-content: center;
+      }
+
+      #pix-dialog {
+        --width: calc(100vw - 24px);
+      }
+
+      #pix-dialog::part(body) {
+        padding: 18px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body class="rd-support">
+
+  <!-- Cabeçalho -->
+
+  <header class="rd-header">
+
+    <a class="rd-brand"
+      href="/index.html"
+      aria-label="Recreio Digital — Página inicial">
+
+      <img
+        src="/logo.png"
+        alt="Recreio Digital"
+        class="rd-logo">
+
+    </a>
+
+    <nav class="rd-navigation"
+      aria-label="Navegação principal">
+
+      <a href="/index.html">Início</a>
+      <a href="/projects.html">Jogos</a>
+      <a href="/bookmarklets.html">Ferramentas</a>
+      <a href="/settings.html">Configurações</a>
+
+      <a class="rd-active"
+        href="/support.html"
+        aria-current="page">
+        Apoie
+      </a>
+
+      <a href="/about.html">Sobre</a>
+
+    </nav>
+
+  </header>
+
+  <!-- Conteúdo principal -->
+
+  <main id="main" class="support-container">
+
+    <section class="support-hero">
+
+      <div class="support-heart">💜</div>
+
+      <span class="support-tag">
+        FAÇA PARTE DO PROJETO
+      </span>
+
+      <h1>
+        Apoie o Recreio <span>Digital.</span>
+      </h1>
+
+      <p>
+        Ajude a manter nossa biblioteca de jogos
+        gratuita, acessível e em constante evolução.
+        Existem várias maneiras de contribuir com
+        o crescimento do nosso projeto.
+      </p>
+
+    </section>
+
+    <section class="support-grid"
+      aria-label="Formas de apoiar">
+
+      <!-- Doações Pix -->
+
+      <article class="support-card">
+
+        <div class="support-icon">💜</div>
+
+        <h2>Apoio financeiro</h2>
+
+        <p>
+          Contribua voluntariamente via Pix e ajude
+          na manutenção e no desenvolvimento
+          do Recreio Digital. Escolha qualquer valor.
+        </p>
+
+        <button type="button"
+          class="support-button"
+          id="open-pix">
+
+          💜 Fazer uma doação via Pix
+
+        </button>
+
+      </article>
+
+      <!-- Compartilhamento -->
+
+      <article class="support-card">
+
+        <div class="support-icon">📢</div>
+
+        <h2>Compartilhe o site</h2>
+
+        <p>
+          Convide seus amigos para conhecerem
+          nossa biblioteca de jogos.
+          Compartilhar é uma forma gratuita
+          de ajudar o projeto.
+        </p>
+
+        <button type="button"
+          class="support-button"
+          id="share-button">
+
+          Compartilhar site
+
+        </button>
+
+      </article>
+
+      <!-- Sugestões -->
+
+      <article class="support-card">
+
+        <div class="support-icon">💡</div>
+
+        <h2>Envie sugestões</h2>
+
+        <p>
+          Tem alguma ideia de jogo, ferramenta
+          ou melhoria? Sua opinião pode ajudar
+          a construir uma plataforma melhor.
+        </p>
+
+        <a class="support-button"
+          href="/suggest.html">
+
+          Enviar sugestão
+
+        </a>
+
+      </article>
+
+      <!-- GitHub -->
+
+      <article class="support-card">
+
+        <div class="support-icon">💻</div>
+
+        <h2>Código aberto</h2>
+
+        <p>
+          Acompanhe o desenvolvimento do
+          Recreio Digital, reporte problemas
+          e contribua com melhorias no código.
+        </p>
+
+        <a class="support-button"
+          href="https://github.com/jeffersonbaiak05-sudo/my-games"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          Acessar GitHub
+
+        </a>
+
+      </article>
+
+    </section>
+
+    <!-- Transparência -->
+
+    <section class="support-info">
+
+      <h2>🛡️ Transparência do projeto</h2>
+
+      <p>
+        O Recreio Digital é um projeto independente
+        baseado no Selenite, criado para oferecer
+        uma experiência de entretenimento acessível.
+      </p>
+
+      <p>
+        As contribuições voluntárias poderão
+        ajudar nas seguintes áreas:
+      </p>
+
+      <ul>
+        <li>Manutenção da hospedagem.</li>
+        <li>Melhorias de desempenho.</li>
+        <li>Desenvolvimento de novas funcionalidades.</li>
+        <li>Manutenção da biblioteca de jogos.</li>
+        <li>Segurança e estabilidade.</li>
+      </ul>
+
+      <p>
+        Nenhuma doação é obrigatória.
+        O acesso aos jogos não depende de pagamentos.
+      </p>
+
+      <p>
+        O site poderá apresentar publicidade
+        para ajudar a financiar sua manutenção.
+        Não é necessário clicar em anúncios
+        para utilizar a plataforma.
+      </p>
+
+    </section>
+
+    <p class="support-thanks">
+      💜 Obrigado por fazer parte do Recreio Digital!
+    </p>
+
+  </main>
+
+  <!-- Janela de doação -->
+
+  <sl-dialog
+    id="pix-dialog"
+    label="💜 Apoie o Recreio Digital">
+
+    <p class="pix-intro">
+      Escolha o valor que deseja contribuir.
+      Toda contribuição é voluntária.
+    </p>
+
+    <span class="pix-label">
+      Escolha um valor
+    </span>
+
+    <div class="pix-values">
+
+      <button type="button"
+        class="pix-value"
+        data-value="2"
+        aria-pressed="false">
+        R$ 2
+      </button>
+
+      <button type="button"
+        class="pix-value active"
+        data-value="5"
+        aria-pressed="true">
+        R$ 5
+      </button>
+
+      <button type="button"
+        class="pix-value"
+        data-value="10"
+        aria-pressed="false">
+        R$ 10
+      </button>
+
+      <button type="button"
+        class="pix-value"
+        data-value="20"
+        aria-pressed="false">
+        R$ 20
+      </button>
+
+      <button type="button"
+        class="pix-value"
+        data-value="50"
+        aria-pressed="false">
+        R$ 50
+      </button>
+
+      <button type="button"
+        class="pix-value"
+        id="custom-button"
+        aria-pressed="false">
+        Outro
+      </button>
+
+    </div>
+
+    <label class="pix-label" for="pix-custom-value">
+      Valor personalizado
+    </label>
+
+    <div class="pix-custom">
+
+      <span>R$</span>
+
+      <input
+        type="text"
+        id="pix-custom-value"
+        inputmode="decimal"
+        maxlength="14"
+        placeholder="Ex.: 15,50"
+        autocomplete="off">
+
+    </div>
+
+    <div class="pix-total">
+
+      <p>Valor da contribuição</p>
+
+      <strong id="pix-total-value"
+        aria-live="polite">
+
+        R$ 5,00
+
+      </strong>
+
+    </div>
+
+    <div class="pix-recipient">
+
+      <small>Beneficiário informado</small>
+
+      <strong>
+        Jefferson Miguel Baiak de Oliveira
+      </strong>
+
+      <p>Curitiba — PR</p>
+
+      <small style="margin-top: 15px;">
+        Chave Pix aleatória
+      </small>
+
+      <div class="pix-key" id="pix-key-display">
+        77ef6589-faf4-42b5-9c12-faf278a90e7c
       </div>
-      <p>also viewing this ad will help me :)</p>
-      <script async="async" data-cfasync="false" src="//pl22225360.toprevenuegate.com/92108816b5da54426d1639bcbfb5785c/invoke.js"></script>
-      <div id="container-92108816b5da54426d1639bcbfb5785c"></div>
-    </main>
 
-    <footer class="noscroll">
-      <a href="https://github.com/selenite-cc/Selenite">Source Code</a>
-      <a id="panicmode">Panic Mode</a>
-      <a href="/transfer.html">Transfer your data</a>
-      <a href="/suggest.html">Bug Reports</a>
-      <a href="https://discord.gg/7jyufnwJNf">Discord</a>
-      <a href="/suggest.html">Suggestions</a>
-      <a href="/contact.html">Contact</a>
-    </footer>
-  </body>
+      <button type="button"
+        class="support-button secondary-button"
+        id="copy-pix-key">
+
+        📋 Copiar chave Pix
+
+      </button>
+
+    </div>
+
+    <p id="pix-error"
+      role="alert"
+      aria-live="polite">
+    </p>
+
+    <button type="button"
+      class="support-button"
+      id="generate-pix">
+
+      Gerar QR Code Pix
+
+    </button>
+
+    <!-- Resultado do Pix -->
+
+    <section id="pix-result" hidden>
+
+      <h3>QR Code Pix</h3>
+
+      <div id="pix-qrcode"></div>
+
+      <p id="pix-qr-status"
+        class="pix-instructions"
+        role="status">
+      </p>
+
+      <p class="pix-instructions">
+        Abra o aplicativo do seu banco,
+        selecione a opção Pix e escaneie
+        o QR Code ou utilize o código abaixo.
+      </p>
+
+      <label class="pix-label" for="pix-code">
+        Pix Copia e Cola
+      </label>
+
+      <textarea
+        id="pix-code"
+        readonly
+        spellcheck="false">
+      </textarea>
+
+      <button type="button"
+        class="support-button"
+        id="copy-pix-code">
+
+        📋 Copiar código Pix
+
+      </button>
+
+    </section>
+
+    <div class="pix-security">
+
+      🔒 O pagamento é realizado diretamente
+      pelo aplicativo do seu banco.
+
+      Confira o beneficiário e o valor antes
+      de confirmar a transferência.
+
+      O Recreio Digital não solicita senhas
+      ou informações bancárias.
+
+    </div>
+
+    <sl-button
+      slot="footer"
+      id="close-pix"
+      variant="default">
+
+      Fechar
+
+    </sl-button>
+
+  </sl-dialog>
+
+  <!-- Rodapé -->
+
+  <footer class="rd-footer">
+
+    <div class="rd-footer-brand">
+
+      <strong>Recreio Digital</strong>
+
+      <p>Sua pausa, sua diversão.</p>
+
+      <p>Projeto baseado no Selenite.</p>
+
+    </div>
+
+    <nav class="rd-footer-links"
+      aria-label="Links úteis">
+
+      <a href="https://github.com/jeffersonbaiak05-sudo/my-games">
+        Código-fonte
+      </a>
+
+      <a href="https://github.com/selenite-cc/Selenite">
+        Projeto original
+      </a>
+
+      <a href="/transfer.html">Transferir dados</a>
+      <a href="/support.html">Apoie</a>
+      <a href="/suggest.html">Sugestões</a>
+      <a href="/contact.html">Contato</a>
+
+    </nav>
+
+  </footer>
+
+  <!-- Notificação -->
+
+  <div
+    id="support-toast"
+    role="status"
+    aria-live="polite"
+    hidden>
+  </div>
+
+  <!-- Sistema de doações -->
+
+  <script>
+
+    (() => {
+
+      "use strict";
+
+      /* CONFIGURAÇÃO DO PIX */
+
+      const PIX = Object.freeze({
+
+        key: "77ef6589-faf4-42b5-9c12-faf278a90e7c",
+
+        fullName: "Jefferson Miguel Baiak de Oliveira",
+
+        merchantName: "JEFFERSON MIGUEL BAIAK",
+
+        city: "CURITIBA",
+
+        txid: "***"
+
+      });
+
+      const dialog =
+        document.getElementById("pix-dialog");
+
+      const customInput =
+        document.getElementById("pix-custom-value");
+
+      const totalDisplay =
+        document.getElementById("pix-total-value");
+
+      const result =
+        document.getElementById("pix-result");
+
+      const qrContainer =
+        document.getElementById("pix-qrcode");
+
+      const qrStatus =
+        document.getElementById("pix-qr-status");
+
+      const pixCode =
+        document.getElementById("pix-code");
+
+      const errorDisplay =
+        document.getElementById("pix-error");
+
+      const generateButton =
+        document.getElementById("generate-pix");
+
+      const toast =
+        document.getElementById("support-toast");
+
+      const valueButtons =
+        document.querySelectorAll(".pix-value");
+
+      let selectedAmount = 5;
+
+      let toastTimer;
+
+      /* Formatação monetária */
+
+      function formatMoney(value) {
+
+        return value.toLocaleString("pt-BR", {
+
+          style: "currency",
+
+          currency: "BRL"
+
+        });
+
+      }
+
+      /* Validação do valor */
+
+      function validAmount(value) {
+
+        return Number.isFinite(value) &&
+               value >= 0.01 &&
+               value <= 999999999.99;
+
+      }
+
+      function parseCustomAmount(value) {
+
+        const normalized = value
+          .trim()
+          .replace(",", ".");
+
+        if (!/^\d{1,9}(\.\d{1,2})?$/.test(normalized)) {
+
+          return NaN;
+
+        }
+
+        return Number(normalized);
+
+      }
+
+      /* Notificações */
+
+      function showToast(message) {
+
+        clearTimeout(toastTimer);
+
+        toast.textContent = message;
+
+        toast.hidden = false;
+
+        toastTimer = setTimeout(() => {
+
+          toast.hidden = true;
+
+        }, 3500);
+
+      }
+
+      /* Copiar texto */
+
+      async function copyText(text, message) {
+
+        if (!text) return;
+
+        try {
+
+          await navigator.clipboard.writeText(text);
+
+          showToast(message);
+
+        } catch (error) {
+
+          window.prompt(
+            "Copie o conteúdo abaixo:",
+            text
+          );
+
+        }
+
+      }
+
+      /* Limpar QR Code antigo */
+
+      function clearPixResult() {
+
+        result.hidden = true;
+
+        qrContainer.replaceChildren();
+
+        qrStatus.textContent = "";
+
+        pixCode.value = "";
+
+        errorDisplay.textContent = "";
+
+      }
+
+      /* Atualizar valor selecionado */
+
+      function updateAmount() {
+
+        const valid = validAmount(selectedAmount);
+
+        totalDisplay.textContent = valid
+          ? formatMoney(selectedAmount)
+          : "R$ 0,00";
+
+        generateButton.disabled = !valid;
+
+        clearPixResult();
+
+      }
+
+      /* Botões de valores rápidos */
+
+      valueButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+          valueButtons.forEach(item => {
+
+            item.classList.remove("active");
+
+            item.setAttribute(
+              "aria-pressed",
+              "false"
+            );
+
+          });
+
+          button.classList.add("active");
+
+          button.setAttribute(
+            "aria-pressed",
+            "true"
+          );
+
+          if (button.id === "custom-button") {
+
+            selectedAmount = parseCustomAmount(
+              customInput.value
+            );
+
+            customInput.focus();
+
+          } else {
+
+            selectedAmount = Number(
+              button.dataset.value
+            );
+
+            customInput.value = "";
+
+          }
+
+          updateAmount();
+
+        });
+
+      });
+
+      /* Valor personalizado */
+
+      customInput.addEventListener("input", () => {
+
+        valueButtons.forEach(button => {
+
+          button.classList.remove("active");
+
+          button.setAttribute(
+            "aria-pressed",
+            "false"
+          );
+
+        });
+
+        const customButton =
+          document.getElementById("custom-button");
+
+        customButton.classList.add("active");
+
+        customButton.setAttribute(
+          "aria-pressed",
+          "true"
+        );
+
+        selectedAmount = parseCustomAmount(
+          customInput.value
+        );
+
+        updateAmount();
+
+      });
+
+      /* Formato TLV do padrão Pix */
+
+      function tlv(id, value) {
+
+        const text = String(value);
+
+        const length =
+          new TextEncoder().encode(text).length;
+
+        if (length > 99) {
+
+          throw new Error(
+            "Campo Pix excede o tamanho permitido."
+          );
+
+        }
+
+        return id +
+          String(length).padStart(2, "0") +
+          text;
+
+      }
+
+      /* CRC16-CCITT */
+
+      function crc16(payload) {
+
+        let crc = 0xFFFF;
+
+        const bytes =
+          new TextEncoder().encode(payload);
+
+        for (const byte of bytes) {
+
+          crc ^= byte << 8;
+
+          for (let bit = 0; bit < 8; bit++) {
+
+            if (crc & 0x8000) {
+
+              crc = (crc << 1) ^ 0x1021;
+
+            } else {
+
+              crc <<= 1;
+
+            }
+
+            crc &= 0xFFFF;
+
+          }
+
+        }
+
+        return crc
+          .toString(16)
+          .toUpperCase()
+          .padStart(4, "0");
+
+      }
+
+      /* Gerar Pix estático BR Code */
+
+      function generatePixPayload(amount) {
+
+        if (!validAmount(amount)) {
+
+          throw new Error(
+            "Informe um valor válido."
+          );
+
+        }
+
+        const merchantAccount =
+
+          tlv("00", "br.gov.bcb.pix") +
+
+          tlv("01", PIX.key);
+
+        const additionalData =
+
+          tlv("05", PIX.txid);
+
+        const payload =
+
+          tlv("00", "01") +
+
+          tlv("26", merchantAccount) +
+
+          tlv("52", "0000") +
+
+          tlv("53", "986") +
+
+          tlv("54", amount.toFixed(2)) +
+
+          tlv("58", "BR") +
+
+          tlv("59", PIX.merchantName) +
+
+          tlv("60", PIX.city) +
+
+          tlv("62", additionalData) +
+
+          "6304";
+
+        return payload + crc16(payload);
+
+      }
+
+      /* Gerar QR Code e Pix Copia e Cola */
+
+      function generatePix() {
+
+        clearPixResult();
+
+        if (!validAmount(selectedAmount)) {
+
+          errorDisplay.textContent =
+            "Informe um valor válido a partir de R$ 0,01.";
+
+          return;
+
+        }
+
+        try {
+
+          const payload =
+            generatePixPayload(selectedAmount);
+
+          pixCode.value = payload;
+
+          result.hidden = false;
+
+          if (typeof QRCode === "function") {
+
+            try {
+
+              new QRCode(qrContainer, {
+
+                text: payload,
+
+                width: 220,
+
+                height: 220,
+
+                colorDark: "#000000",
+
+                colorLight: "#ffffff",
+
+                correctLevel:
+                  QRCode.CorrectLevel.M
+
+              });
+
+              qrStatus.textContent =
+                "QR Code gerado para " +
+                formatMoney(selectedAmount) + ".";
+
+            } catch (qrError) {
+
+              qrContainer.replaceChildren();
+
+              qrStatus.textContent =
+                "Não foi possível gerar a imagem. " +
+                "Utilize o Pix Copia e Cola abaixo.";
+
+              console.error(qrError);
+
+            }
+
+          } else {
+
+            qrStatus.textContent =
+              "Biblioteca de QR Code indisponível. " +
+              "Utilize o Pix Copia e Cola abaixo.";
+
+          }
+
+          result.scrollIntoView({
+
+            behavior: window.matchMedia(
+              "(prefers-reduced-motion: reduce)"
+            ).matches ? "auto" : "smooth",
+
+            block: "nearest"
+
+          });
+
+        } catch (error) {
+
+          errorDisplay.textContent =
+            "Não foi possível gerar o código Pix.";
+
+          console.error(error);
+
+        }
+
+      }
+
+      /* Abrir janela */
+
+      document.getElementById("open-pix")
+        .addEventListener("click", async () => {
+
+          await customElements.whenDefined(
+            "sl-dialog"
+          );
+
+          dialog.show();
+
+        });
+
+      /* Fechar janela */
+
+      document.getElementById("close-pix")
+        .addEventListener("click", () => {
+
+          dialog.hide();
+
+        });
+
+      /* Gerar Pix */
+
+      generateButton.addEventListener(
+        "click",
+        generatePix
+      );
+
+      /* Copiar chave */
+
+      document.getElementById("copy-pix-key")
+        .addEventListener("click", () => {
+
+          copyText(
+            PIX.key,
+            "Chave Pix copiada! 💜"
+          );
+
+        });
+
+      /* Copiar Pix Copia e Cola */
+
+      document.getElementById("copy-pix-code")
+        .addEventListener("click", () => {
+
+          copyText(
+            pixCode.value,
+            "Código Pix copiado! 💜"
+          );
+
+        });
+
+      /* Compartilhamento */
+
+      document.getElementById("share-button")
+        .addEventListener("click", async () => {
+
+          const siteURL =
+            new URL("/", window.location.origin).href;
+
+          if (navigator.share) {
+
+            try {
+
+              await navigator.share({
+
+                title: "Recreio Digital",
+
+                text: "Sua pausa, sua diversão! Conheça nossa biblioteca de jogos.",
+
+                url: siteURL
+
+              });
+
+              return;
+
+            } catch (error) {
+
+              if (error.name === "AbortError") {
+
+                return;
+
+              }
+
+            }
+
+          }
+
+          copyText(
+            siteURL,
+            "Link copiado com sucesso! 💜"
+          );
+
+        });
+
+      /* Inicialização */
+
+      updateAmount();
+
+    })();
+
+  </script>
+
+</body>
+
 </html>
