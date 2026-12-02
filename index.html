@@ -7,12 +7,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100c18">
 
-  <meta name="description" content="Recreio Digital — Explore jogos gratuitos e descubra novas formas de se divertir.">
+  <meta name="description" content="Recreio Digital — Sua pausa, sua diversão.">
   <meta name="keywords" content="Recreio Digital, jogos online, jogos gratuitos, diversão">
 
   <title>Recreio Digital</title>
 
-  <link rel="icon" href="/favicon.ico">
+  <!-- Identidade visual -->
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
 
   <!-- Dependências -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -36,12 +38,54 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/recreio.css">
 
+  <!-- Estilo da identidade visual -->
+  <style>
+    .rd-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .rd-brand .rd-logo {
+      display: block;
+      width: 180px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+
+    .rd-brand:hover .rd-logo {
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 600px) {
+      .rd-brand .rd-logo {
+        width: 140px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rd-brand .rd-logo {
+        transition: none;
+      }
+
+      .rd-brand:hover .rd-logo {
+        transform: none;
+      }
+    }
+  </style>
+
 </head>
 
 <body id="noscroll" class="recreio-home">
 
   <!-- Boas-vindas -->
-  <sl-dialog label="Bem-vindo ao Recreio Digital!" class="dialog-width">
+  <sl-dialog
+    label="Bem-vindo ao Recreio Digital!"
+    class="dialog-width">
 
     <p>
       Explore nossa biblioteca de jogos gratuitos
@@ -53,7 +97,10 @@
       baseado no Selenite.
     </p>
 
-    <sl-button id="welcome-close" slot="footer" variant="primary">
+    <sl-button
+      id="welcome-close"
+      slot="footer"
+      variant="primary">
       Vamos jogar!
     </sl-button>
 
@@ -62,11 +109,23 @@
   <!-- Navegação -->
   <header class="rd-header">
 
-    <a class="rd-brand" href="/index.html">
-      Recreio <span>Digital</span>
+    <a
+      class="rd-brand"
+      href="/index.html"
+      aria-label="Recreio Digital — Página inicial">
+
+      <img
+        src="/logo.png"
+        alt="Recreio Digital"
+        class="rd-logo"
+        decoding="async"
+        fetchpriority="high">
+
     </a>
 
-    <nav class="rd-navigation" aria-label="Navegação principal">
+    <nav
+      class="rd-navigation"
+      aria-label="Navegação principal">
 
       <a class="rd-active" href="/index.html">
         Início
@@ -112,11 +171,15 @@
 
       <div class="rd-actions">
 
-        <a class="rd-button rd-primary" href="/projects.html">
+        <a
+          class="rd-button rd-primary"
+          href="/projects.html">
           Explorar jogos
         </a>
 
-        <a class="rd-button rd-secondary" href="/about.html">
+        <a
+          class="rd-button rd-secondary"
+          href="/about.html">
           Conhecer o projeto
         </a>
 
@@ -183,7 +246,9 @@
 
     </div>
 
-    <nav class="rd-footer-links" aria-label="Links úteis">
+    <nav
+      class="rd-footer-links"
+      aria-label="Links úteis">
 
       <a href="https://github.com/jeffersonbaiak05-sudo/my-games">
         Código-fonte
@@ -209,28 +274,24 @@
 
   </footer>
 
+  <!-- Controle do diálogo -->
   <script>
     (() => {
-
       "use strict";
 
       const dialog = document.querySelector(".dialog-width");
       const closeButton = document.getElementById("welcome-close");
 
       if (dialog && closeButton) {
-
         closeButton.addEventListener("click", () => {
-
           if (typeof dialog.hide === "function") {
             dialog.hide();
           }
-
         });
-
       }
-
     })();
   </script>
 
 </body>
+
 </html>
