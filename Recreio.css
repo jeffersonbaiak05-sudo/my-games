@@ -750,3 +750,19 @@ body.recreio-library {
   }
 
 }
+
+/* AdSense banner */
+.rd-ad-container {
+  width: 100%;
+  max-width: 970px;
+  margin: 32px auto;
+  padding: 16px 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+.rd-ad-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #bdb0ce;
+  font-size: 11px;
+}
