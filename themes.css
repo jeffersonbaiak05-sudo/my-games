@@ -1,24 +1,16 @@
-body {
-    --inputbg: #000000;
-    --inputborder: #000000;
-    --uibg: #000000;
-    --textcolor: #000;
-    --bg: #000000;
-}
+
+/* Recreio Digital - Tema padrão */
+body,
+body[theme=main],
 body[theme=custom] {
-    --inputbg: #3c096c;
-    --inputborder: #5a189a;
-    --uibg: #240046;
-    --textcolor: #fff;
-    --bg: #10002b;
+    --inputbg: #21192e;
+    --inputborder: #332640;
+    --uibg: #191321;
+    --textcolor: #f5f3ff;
+    --bg: #100c18;
 }
-body[theme=main] {
-    --inputbg: #3c096c;
-    --inputborder: #5a189a;
-    --uibg: #240046;
-    --textcolor: #fff;
-    --bg: #10002b;
-}
+
+/* Tema claro */
 body[theme=light] {
     --inputbg: #bbbbbb;
     --inputborder: #e6e6e6;
@@ -26,6 +18,8 @@ body[theme=light] {
     --textcolor: #1a1a1a;
     --bg: #c5c5c5;
 }
+
+/* Tema escuro */
 body[theme=dark] {
     --inputbg: #333333;
     --inputborder: #444444;
@@ -33,6 +27,8 @@ body[theme=dark] {
     --textcolor: #fff;
     --bg: #0c0c0c;
 }
+
+/* E-Gamepass */
 body[theme=egamepass] {
     --inputbg: #4f6ed1;
     --inputborder: #5586e0;
@@ -40,6 +36,8 @@ body[theme=egamepass] {
     --textcolor: #a7d3ff;
     --bg: #16416f;
 }
+
+/* Cools1te */
 body[theme=cools1te] {
     --inputbg: #a134dc;
     --inputborder: #b153e3;
@@ -47,6 +45,8 @@ body[theme=cools1te] {
     --textcolor: #d3a4fa;
     --bg: #8e14af;
 }
+
+/* Pôr do sol */
 body[theme=sunset] {
     --inputbg: #537294;
     --inputborder: #30719c;
@@ -56,6 +56,8 @@ body[theme=sunset] {
     /* https://wallhaven.cc/w/jxl3qp */
     --shadow: 0px 0px 2px #a5dcf5;
 }
+
+/* Montanhas */
 body[theme=mountains] {
     --inputbg: #d37f7f;
     --inputborder: #e28a8a;
@@ -65,6 +67,8 @@ body[theme=mountains] {
     /* https://wallhaven.cc/w/l82kpr */
     --shadow: 0px 0px 4px #bba29b;
 }
+
+/* Vaporwave */
 body[theme=vaporwave] {
     --inputbg: #4b2d64;
     --inputborder: #74568d;
